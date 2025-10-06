@@ -16,6 +16,6 @@ public class Lab1_Berger_Hetnal {
         MessageModel model = new MessageModel();
         ConsoleView view = new ConsoleView();
         AppController controller = new AppController(model, view);
-        
+        controller.run(args);
     }
 }
