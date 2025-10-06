@@ -11,6 +11,9 @@ package pl.polsl311375.hetnal;
 public class Lab1_Berger_Hetnal {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        MessageModel model = new MessageModel();
+        ConsoleView view = new ConsoleView();
+        AppController controller = new AppController();
+        
     }
 }
