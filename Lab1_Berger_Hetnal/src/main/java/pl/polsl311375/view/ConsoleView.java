@@ -4,10 +4,21 @@
  */
 package pl.polsl311375.view;
 
+import java.util.Scanner;
 /**
  *
  * @author jakub
  */
 public class ConsoleView {
     
+    private final Scanner scanner = new Scanner(System.in);
+    
+    public String askForName(){
+        System.out.println("Podaj swoje imię");
+        return scanner.nextLine();
+    }
+    
+    public void showMessage(String message) {
+        System.out.println(message);
+    }
 }
