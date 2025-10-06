@@ -14,7 +14,7 @@ public class ConsoleView {
     private final Scanner scanner = new Scanner(System.in);
     
     public String askForName(){
-        System.out.println("Podaj swoje imię");
+        System.out.println("Podaj swoje imie: ");
         return scanner.nextLine();
     }
     
