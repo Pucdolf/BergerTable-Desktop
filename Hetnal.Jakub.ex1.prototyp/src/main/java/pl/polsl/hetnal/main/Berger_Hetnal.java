@@ -2,10 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
 
-package pl.polsl311375.hetnal;
-import pl.polsl311375.model.MessageModel;
-import pl.polsl311375.view.ConsoleView;
-import pl.polsl311375.controller.AppController;
+package pl.polsl.hetnal.main;
+import pl.polsl.hetnal.model.MessageModel;
+import pl.polsl.hetnal.view.ConsoleView;
+import pl.polsl.hetnal.controller.AppController;
 /**
  *
  * @author jakub

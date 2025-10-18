@@ -2,10 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package pl.polsl311375.controller;
+package pl.polsl.hetnal.controller;
 
-import pl.polsl311375.model.MessageModel;
-import pl.polsl311375.view.ConsoleView;
+import pl.polsl.hetnal.model.MessageModel;
+import pl.polsl.hetnal.view.ConsoleView;
 /**
  *
  * @author jakub

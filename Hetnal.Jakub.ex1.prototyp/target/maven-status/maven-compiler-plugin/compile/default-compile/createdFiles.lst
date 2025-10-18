@@ -1,4 +1,4 @@
-pl\polsl311375\model\MessageModel.class
-pl\polsl311375\controller\AppController.class
-pl\polsl311375\hetnal\Lab1_Berger_Hetnal.class
-pl\polsl311375\view\ConsoleView.class
+pl\polsl\hetnal\view\ConsoleView.class
+pl\polsl\hetnal\main\Berger_Hetnal.class
+pl\polsl\hetnal\model\MessageModel.class
+pl\polsl\hetnal\controller\AppController.class
