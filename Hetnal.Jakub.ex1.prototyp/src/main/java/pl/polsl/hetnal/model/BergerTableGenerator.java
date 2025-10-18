@@ -9,11 +9,26 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
+/**
+ * Generaters a single round-robin (Berger) schedule using the classic "circle method".
+ * If the number of teams is odd, a BYE placeholder is inserted and BYE-pairs are 
+ * also displayed in output (the team having BYE skips that round).
+ 
+ * @author Jakub Hetnal
+ * @version 1.0
+ */
 public class BergerTableGenerator {
 
+    /*Placeholder name used when the number of teams is odd. */
     private static final String BYE = "(BYE)";
-
-  
+    
+    /**
+     * Validates input and generates the Berger shcedule.
+     * 
+     * @param teamNames list of team names
+     * @return a list of rounds; each round is a list of match strings
+     * @throws InvalidInputException if validation fails (too few teams, empty or duplicated names)
+     */
     public List<List<String>> generate(List<String> teamNames) throws InvalidInputException {
         validate(teamNames);
 
@@ -70,7 +85,12 @@ public class BergerTableGenerator {
         return schedule;
     }
 
-
+    /**
+     * Validates the list of team names according to the business rules.
+     * 
+     * @param teamNames list of names to check
+     * @throws InvalidInputException if the list has less than two items, contains blans, or duplicates
+     */
     private void validate(List<String> teamNames) throws InvalidInputException {
         if (teamNames == null || teamNames.size() < 2) {
             throw new InvalidInputException("At least 2 teams are required.");

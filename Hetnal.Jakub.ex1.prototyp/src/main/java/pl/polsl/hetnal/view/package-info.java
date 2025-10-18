@@ -1,5 +1,6 @@
 /**
- * View package 
+ * View layer for console I/O. Defines a generic view interface and its console implementation.
+ * Responsible only for user interaction and formatting output.
  * 
  * @author Jakub Hetnal
  * @version 1.0
