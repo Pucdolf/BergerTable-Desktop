@@ -6,6 +6,7 @@ package pl.polsl.hetnal.controller;
 
 import pl.polsl.hetnal.model.MessageModel;
 import pl.polsl.hetnal.view.ConsoleView;
+import pl.polsl.hetnal.model.InvalidInputException;
 /**
  *
  * @author jakub
