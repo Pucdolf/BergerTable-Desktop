@@ -4,7 +4,7 @@
  */
 package pl.polsl.hetnal.controller;
 
-import pl.polsl.hetnal.model.MessageModel;
+import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.ConsoleView;
 import pl.polsl.hetnal.model.InvalidInputException;
 /**
@@ -13,10 +13,10 @@ import pl.polsl.hetnal.model.InvalidInputException;
  */
 public class AppController {
     
-    private final MessageModel model;
+    private final BergerTableGenerator model;
     private final ConsoleView view;
     
-    public AppController(MessageModel model, ConsoleView view) {
+    public AppController(BergerTableGenerator model, ConsoleView view) {
         this.model = model;
         this.view = view;
     }

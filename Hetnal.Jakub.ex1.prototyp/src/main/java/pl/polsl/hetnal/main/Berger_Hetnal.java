@@ -3,7 +3,7 @@
  */
 
 package pl.polsl.hetnal.main;
-import pl.polsl.hetnal.model.MessageModel;
+import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.ConsoleView;
 import pl.polsl.hetnal.controller.AppController;
 /**
@@ -13,7 +13,7 @@ import pl.polsl.hetnal.controller.AppController;
 public class Berger_Hetnal {
 
     public static void main(String[] args) {
-        MessageModel model = new MessageModel();
+        BergerTableGenerator model = new BergerTableGenerator();
         ConsoleView view = new ConsoleView();
         AppController controller = new AppController(model, view);
         controller.run(args);

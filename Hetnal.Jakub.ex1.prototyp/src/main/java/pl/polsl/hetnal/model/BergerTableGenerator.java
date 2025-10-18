@@ -3,18 +3,19 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package pl.polsl.hetnal.model;
-
+import java.util.ArrayList;
 /**
  *
  * @author jakub
  */
-public class MessageModel {
+public class BergerTableGenerator {
     private String name;
     
-    public MessageModel() {}
+    public BergerTableGenerator() {}
     
-    public MessageModel(String name) {
-        this.name = name;
+    public ArrayList<ArrayList<String>> generate(ArrayList<String> teamNames) {
+        
+        return null;
     }
     
     public String getName() {return name;}
