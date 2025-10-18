@@ -16,6 +16,11 @@ public class ConsoleView {
     
     private final Scanner scanner = new Scanner(System.in);
     
+    public void helloMessage(String message){
+        System.out.println(message);
+        scanner.nextLine();
+    }
+    
     public void showMessage(String message){
         System.out.println(message);
     }
@@ -45,18 +50,22 @@ public class ConsoleView {
         List<String> teamNames = new ArrayList<>(n);
         for(int i = 1; i <= n; i++){
             while(true){
-            System.out.print("Enter team " + i + " name: ");
-            String name = scanner.nextLine().trim();
-            if(!name.isBlank()){
-                teamNames.add(name);
-                break;
-            } 
-            else{
-                showError("Name cannot be empty.");
-            }
+                System.out.print("Enter team " + i + " name: ");
+                String name = scanner.nextLine().trim();
+                if(!name.isBlank()){
+                    teamNames.add(name);
+                    break;
+                } 
+                else{
+                    showError("Name cannot be empty.");
+                }
            }
         }
         return teamNames;
+    }
+    
+    public void printSchedule(){
+        System.out.println("\n====== Round ======");
     }
     
     

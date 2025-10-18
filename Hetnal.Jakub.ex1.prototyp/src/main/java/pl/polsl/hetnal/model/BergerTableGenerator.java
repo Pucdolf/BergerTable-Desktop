@@ -4,6 +4,8 @@
  */
 package pl.polsl.hetnal.model;
 import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author jakub
@@ -13,7 +15,7 @@ public class BergerTableGenerator {
     
     public BergerTableGenerator() {}
     
-    public ArrayList<ArrayList<String>> generate(ArrayList<String> teamNames) {
+    public List<List<String>> generate(List<String> teamNames) {
         
         return null;
     }
@@ -23,4 +25,6 @@ public class BergerTableGenerator {
     public void setName(String name) {
         this.name = name;
     }
+    
+   
 }

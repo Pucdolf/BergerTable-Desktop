@@ -28,6 +28,12 @@ public class AppController {
     public void run(String[] args) {
         List<String> teamNames = null;
         
+        view.helloMessage("""
+                        ================ Welcome to Berger Table Generator ================ 
+                                         Please click ENTER to begin
+                        ===================================================================
+                        """);
+        
         if(args != null && args.length >= 3){
             view.showMessage("Args arent null");
         }
@@ -35,6 +41,14 @@ public class AppController {
             int n = view.askTeamCount();
             teamNames = view.askTeamNames(n);  
         }
+        
+        
+        var schedule = generator.generate(teamNames);
+        view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
+        view.printSchedule();
     
+        
+     
+      
     }
 }
