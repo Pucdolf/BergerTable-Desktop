@@ -54,11 +54,15 @@ public class AppController {
             teamNames = view.askTeamNames(n);  
         }
         
-        var schedule = generator.generate(teamNames);
-        view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
-        view.printSchedule();
-    
+        try{
+            var schedule = generator.generate(teamNames);
+            view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
+            view.printSchedule(schedule);
+        }
+        catch(InvalidInputException ex){
         
+            view.showError("Cannot generate schedule: " );
+        }
      
       
     }

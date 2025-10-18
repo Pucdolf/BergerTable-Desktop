@@ -64,8 +64,14 @@ public class ConsoleView {
         return teamNames;
     }
     
-    public void printSchedule(){
-        System.out.println("\n====== Round ======");
+    public void printSchedule(List<List<String>> schedule){
+        
+        for(int roundIndex = 0; roundIndex <= schedule.size(); roundIndex++){
+            System.out.println("\n====== Round " + (roundIndex + 1) + " ======");
+            for(String match : schedule.get(roundIndex)){
+                System.out.println("MATCH " + match);
+            }
+        }
     }
     
     

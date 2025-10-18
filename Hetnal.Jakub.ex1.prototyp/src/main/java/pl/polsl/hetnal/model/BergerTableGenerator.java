@@ -5,6 +5,7 @@
 package pl.polsl.hetnal.model;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
 
 /**
  *
@@ -15,16 +16,40 @@ public class BergerTableGenerator {
     
     public BergerTableGenerator() {}
     
-    public List<List<String>> generate(List<String> teamNames) {
+    public List<List<String>> generate(List<String> teamNames) throws InvalidInputException {
         
-        return null;
+        validate(teamNames);
+        
+        List<List<String>> schedule = new ArrayList<>();
+        
+        for(int i = 0; i < 5; i ++){
+            
+            List<String> round = new ArrayList<>();
+            
+            for(int j = 0; j<2; j++){
+                round.add("Mecz " + i + " " + j);
+            }
+        }
+        return schedule;
     }
     
-    public String getName() {return name;}
     
-    public void setName(String name) {
-        this.name = name;
+    private void validate(List<String> teamNames) throws InvalidInputException{
+        if(teamNames == null || teamNames.size() < 2 ){
+            throw new InvalidInputException("At least 2 teams are required.");
+        }
+        
+        HashSet<String> seen = new HashSet<>();
+        for(String name : teamNames){
+            if(name == null || name.isBlank()){
+            throw new InvalidInputException("Team name must be non-empty.");
+            }
+            String key = name.trim().toLowerCase();
+            if(!seen.add(key)){
+                throw new InvalidInputException("Team names must be unique (case-insensitive). Duplicated: " + name);
+            }
+        }
+        
     }
-    
    
 }
