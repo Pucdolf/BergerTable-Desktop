@@ -7,29 +7,34 @@ package pl.polsl.hetnal.controller;
 import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.ConsoleView;
 import pl.polsl.hetnal.model.InvalidInputException;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Arrays;
 /**
  *
  * @author jakub
  */
 public class AppController {
     
-    private final BergerTableGenerator model;
+    private final BergerTableGenerator generator;
     private final ConsoleView view;
     
-    public AppController(BergerTableGenerator model, ConsoleView view) {
-        this.model = model;
+    public AppController(BergerTableGenerator generator, ConsoleView view) {
+        this.generator = generator;
         this.view = view;
     }
     
     public void run(String[] args) {
-    if(args.length >0) {
-        model.setName(args[0]);
-    } else {
-        String name = view.askForName();
-        model.setName(name);
-    }
-    
-    view.showMessage("Witaj " + model.getName() + "!");
+        List<String> teamNames = null;
+        
+        if(args != null && args.length >= 3){
+            view.showMessage("Args arent null");
+        }
+        else if(teamNames == null) {
+            int n = view.askTeamCount();
+            teamNames = view.askTeamNames(n);  
+        }
     
     }
 }
