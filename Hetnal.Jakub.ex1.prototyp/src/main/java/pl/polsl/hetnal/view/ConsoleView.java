@@ -8,25 +8,27 @@ import java.util.List;
 import java.util.Scanner;
 
 
-public class ConsoleView {
+public class ConsoleView implements View {
 
     private final Scanner scanner = new Scanner(System.in);
 
+    @Override
     public void helloMessage(String message){
         System.out.println(message);
         scanner.nextLine();
     }
     
+    @Override
     public void showMessage(String message) {
         System.out.println(message);
     }
 
-  
+    @Override
     public void showError(String error) {
         System.err.println("[ERROR] " + error);
     }
 
- 
+    @Override 
     public int askTeamsCount() {
         while (true) {
             System.out.print("Enter number of teams (>=2): ");
@@ -41,7 +43,7 @@ public class ConsoleView {
         }
     }
 
-  
+    @Override  
     public List<String> askTeamNames(int n) {
         List<String> names = new ArrayList<>(n);
         for (int i = 1; i <= n; i++) {
@@ -59,7 +61,7 @@ public class ConsoleView {
         return names;
     }
 
- 
+    @Override 
     public void printSchedule(List<List<String>> schedule) {
     for (int r = 0; r < schedule.size(); r++) {
         System.out.println("\n====== Round " + (r + 1) + " ======");

@@ -5,7 +5,7 @@
 package pl.polsl.hetnal.controller;
 import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.model.InvalidInputException;
-import pl.polsl.hetnal.view.ConsoleView;
+import pl.polsl.hetnal.view.View;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,10 +14,10 @@ import java.util.List;
 public class AppController {
 
     private final BergerTableGenerator generator;
-    private final ConsoleView view;
+    private final View view;
 
   
-    public AppController(BergerTableGenerator generator, ConsoleView view) {
+    public AppController(BergerTableGenerator generator, View view) {
         this.generator = generator;
         this.view = view;
     }
