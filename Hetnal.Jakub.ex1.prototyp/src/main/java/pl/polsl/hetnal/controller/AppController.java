@@ -35,13 +35,24 @@ public class AppController {
                         """);
         
         if(args != null && args.length >= 3){
+            
             view.showMessage("Args arent null");
+            int n = Integer.parseInt(args[0]);
+            if(n >= 2 && args.length == n + 1){
+                teamNames = new ArrayList<>(Arrays.asList(args).subList(1,n+1));
+            } 
+            else{
+                view.showError("Invalid CLI: expected "+ (n+1) + " args, got " + args.length + "! \nSwitching to interactive mode.");
+            }            
         }
-        else if(teamNames == null) {
+        else if(args != null && args.length <= 3){
+            view.showError("Invalid CLI: not enough arguments. Switching to interactive mode.");
+        }
+        
+        if(teamNames == null) {
             int n = view.askTeamCount();
             teamNames = view.askTeamNames(n);  
         }
-        
         
         var schedule = generator.generate(teamNames);
         view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
