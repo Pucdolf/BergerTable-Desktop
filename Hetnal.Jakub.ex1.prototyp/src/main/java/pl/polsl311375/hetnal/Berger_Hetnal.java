@@ -10,7 +10,7 @@ import pl.polsl311375.controller.AppController;
  *
  * @author jakub
  */
-public class Lab1_Berger_Hetnal {
+public class Berger_Hetnal {
 
     public static void main(String[] args) {
         MessageModel model = new MessageModel();

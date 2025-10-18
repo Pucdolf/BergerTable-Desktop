@@ -8,7 +8,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <exec.mainClass>pl.polsl311375.hetnal.Lab1_Berger_Hetnal</exec.mainClass>
+        <exec.mainClass>pl.polsl311375.hetnal.Berger_Hetnal</exec.mainClass>
     </properties>
     <name>Hetnal.Jakub.ex1.prototyp</name>
 </project>
