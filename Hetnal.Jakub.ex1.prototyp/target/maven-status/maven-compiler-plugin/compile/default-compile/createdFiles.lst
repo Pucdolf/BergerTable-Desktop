@@ -1,6 +1,0 @@
-pl\polsl\hetnal\view\ConsoleView.class
-pl\polsl\hetnal\main\Berger_Hetnal.class
-pl\polsl\hetnal\model\InvalidInputException.class
-pl\polsl\hetnal\model\Team.class
-pl\polsl\hetnal\controller\AppController.class
-pl\polsl\hetnal\model\BergerTableGenerator.class
