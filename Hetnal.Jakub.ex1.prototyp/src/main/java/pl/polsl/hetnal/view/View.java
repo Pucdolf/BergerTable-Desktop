@@ -19,7 +19,7 @@ public interface View {
     /**
      * Prints an initial hello message.
      * 
-     * @param message Text to show
+     * @param message text to show
      */
     public void helloMessage(String message);
     
@@ -27,36 +27,36 @@ public interface View {
     /**
      * Prints a normal message to the user.
      * 
-     * @param message Text to show
+     * @param message text to show
      */
     public void showMessage(String message);
   
     /**
-     * Prints an error message to the user
+     * Prints an error message to the user.
      * 
-     * @param error Error description
+     * @param error error description
      */
     public void showError(String error);
  
     /**
-     * Asks the aser for the number of teams (n)
+     * Asks the user for the number of teams (n).
      * 
-     * @return n Number of team names
+     * @return n number of team names
      */
     public int askTeamsCount();
   
     /**
      * Ask the user to provide team names, one per line.
      * 
-     * @param n Number of teams
-     * @return List of team names
+     * @param n number of teams
+     * @return list of team names
      */
     public List<String> askTeamNames(int n);
 
     /**
      * Renders the generated schedule in a readable format.
      * 
-     * @param schedule List of rounds; each round is a list of "A - B" pairs
+     * @param schedule list of rounds; each round is a list of "A - B" pairs
      */
     public void printSchedule(List<List<String>> schedule);
 }

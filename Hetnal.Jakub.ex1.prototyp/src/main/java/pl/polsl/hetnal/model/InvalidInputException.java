@@ -16,7 +16,7 @@ public class InvalidInputException extends Exception {
     /**
      * Exception constructor that creates InvalidInputException with a detailed message.
      * 
-     * @param message The detail message.
+     * @param message the detail message.
      */
     public InvalidInputException(String message) {
         super(message);

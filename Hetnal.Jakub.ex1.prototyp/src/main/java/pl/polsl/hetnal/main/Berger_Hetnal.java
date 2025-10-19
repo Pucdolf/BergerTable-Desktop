@@ -18,6 +18,10 @@ import pl.polsl.hetnal.controller.AppController;
  * ...
  * args[N] -> team #N name
  * 
+ * Examples:
+ * 4 A B C D
+ * 3 "Team One" "Team Two" "Team Three"
+ * 
  * If parameters are missing or invalid, the application falls back to interactive
  * input via the console and asks for N and the team names.
  * 

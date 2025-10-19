@@ -13,6 +13,7 @@ import java.util.List;
 
 /**
  * Controller layer that coordinates the flow between model and view.
+ *
  * Responsibilities:
  * Parsing command-line arguments (number of teams and team names),
  * Handling invalid or missing arguments by switching to interface mode,
@@ -42,6 +43,7 @@ public class AppController {
 
     /**
      * Constructs a controller connecting the model and the view.
+     * 
      * @param generator the BergerTableGenerator instance to generate schedules
      * @param view implementation to comunicate with the user
      */

@@ -8,20 +8,20 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Console-based implementation of the View interface
+ * Console-based implementation of the View interface.
  * 
  * Responsible for interacting with the user via standard input and output streams.
  * It provides methods for displaying messages, errors, asking for data, and printing
  * the final Berger table schedule.
  * 
- * All input is handled using Scanenr reading from System.in.
+ * All input is handled using Scanner reading from System.in.
  * 
  * @author Jakub Hetnal
  * @version 1.0
  */
 public class ConsoleView implements View {
 
-    /** Scanner used to read input from the console */
+    /** Scanner used to read input from the console. */
     private final Scanner scanner = new Scanner(System.in);
 
     /**
