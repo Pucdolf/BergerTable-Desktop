@@ -6,6 +6,7 @@ import pl.polsl.hetnal.view.View;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import pl.polsl.hetnal.model.ScheduleGenerator;
 
 /**
  * Controller layer that coordinates the flow between model and view.
@@ -32,7 +33,7 @@ import java.util.List;
 public class AppController {
 
     /** Model responsible for generating Berger round-robin schedule. */
-    private final BergerTableGenerator generator;
+    private final ScheduleGenerator generator;
     
     /** View layer used for user interaction and output rendering. */
     private final View view;
@@ -43,7 +44,7 @@ public class AppController {
      * @param generator the BergerTableGenerator instance to generate schedules
      * @param view implementation to comunicate with the user
      */
-    public AppController(BergerTableGenerator generator, View view) {
+    public AppController(ScheduleGenerator generator, View view) {
         this.generator = generator;
         this.view = view;
     }

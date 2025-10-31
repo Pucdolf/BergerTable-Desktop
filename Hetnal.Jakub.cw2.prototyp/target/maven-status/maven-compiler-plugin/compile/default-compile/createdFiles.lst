@@ -1,3 +1,4 @@
+pl\polsl\hetnal\frame\Frame$3.class
 pl\polsl\hetnal\model\InvalidInputException.class
 pl\polsl\hetnal\frame\Frame.class
 pl\polsl\hetnal\view\ConsoleView.class
@@ -12,3 +13,4 @@ pl\polsl\hetnal\main\BergerHetnal.class
 pl\polsl\hetnal\view\View.class
 pl\polsl\hetnal\frame\Frame$2.class
 pl\polsl\hetnal\model\BergerTableGenerator.class
+pl\polsl\hetnal\model\ScheduleGenerator.class

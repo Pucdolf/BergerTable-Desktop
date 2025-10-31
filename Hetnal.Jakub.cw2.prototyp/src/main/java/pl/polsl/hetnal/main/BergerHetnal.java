@@ -3,6 +3,7 @@ import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.View;
 import pl.polsl.hetnal.view.ConsoleView;
 import pl.polsl.hetnal.controller.AppController;
+import pl.polsl.hetnal.model.ScheduleGenerator;
 /**
  * Application entry point for the Berger table generator (console version).
  *
@@ -32,7 +33,7 @@ public class BergerHetnal {
     * @param args CLI arguments as described in the class-level Javadoc
     */
     public static void main(String[] args) {
-        BergerTableGenerator model = new BergerTableGenerator();
+        ScheduleGenerator model = new BergerTableGenerator();
         View view = new ConsoleView();
         AppController controller = new AppController(model, view);
         controller.run(args);
