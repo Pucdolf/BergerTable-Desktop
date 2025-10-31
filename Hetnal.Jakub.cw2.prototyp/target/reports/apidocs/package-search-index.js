@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"pl.polsl.hetnal.controller"},{"l":"pl.polsl.hetnal.main"},{"l":"pl.polsl.hetnal.model"},{"l":"pl.polsl.hetnal.view"}];updateSearchResults();

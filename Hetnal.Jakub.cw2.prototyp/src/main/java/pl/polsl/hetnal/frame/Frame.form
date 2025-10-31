@@ -68,6 +68,15 @@
     </DimensionLayout>
   </Layout>
   <SubComponents>
+    <Component class="javax.swing.JTextField" name="txtTeamCount">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="teamAmount"/>
+        <Property name="toolTipText" type="java.lang.String" value="Enter how many teams will play"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtTeamCountActionPerformed"/>
+      </Events>
+    </Component>
     <Component class="javax.swing.JButton" name="btnStart">
       <Properties>
         <Property name="mnemonic" type="int" value="83"/>
@@ -83,15 +92,6 @@
         <Property name="text" type="java.lang.String" value="Podaj liczb&#x119; dru&#x17c;yn:"/>
         <Property name="toolTipText" type="java.lang.String" value="Enter how many teams will play"/>
       </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="txtTeamCount">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="teamAmount"/>
-        <Property name="toolTipText" type="java.lang.String" value="Enter how many teams will play"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtTeamCountActionPerformed"/>
-      </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <AuxValues>

@@ -26,9 +26,9 @@ public class Frame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        txtTeamCount = new javax.swing.JTextField();
         btnStart = new javax.swing.JButton();
         lblTeamCount = new javax.swing.JLabel();
-        txtTeamCount = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
         lblTeamNames = new javax.swing.JLabel();
@@ -37,6 +37,14 @@ public class Frame extends javax.swing.JFrame {
         jTextArea2 = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        txtTeamCount.setText("teamAmount");
+        txtTeamCount.setToolTipText("Enter how many teams will play");
+        txtTeamCount.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtTeamCountActionPerformed(evt);
+            }
+        });
 
         btnStart.setMnemonic('S');
         btnStart.setText("Start");
@@ -49,14 +57,6 @@ public class Frame extends javax.swing.JFrame {
 
         lblTeamCount.setText("Podaj liczbę drużyn:");
         lblTeamCount.setToolTipText("Enter how many teams will play");
-
-        txtTeamCount.setText("teamAmount");
-        txtTeamCount.setToolTipText("Enter how many teams will play");
-        txtTeamCount.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtTeamCountActionPerformed(evt);
-            }
-        });
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
