@@ -17,11 +17,13 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.EmptyBorder;
 
@@ -38,8 +40,15 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     private final JPanel stepCountPanel = new JPanel(new GridBagLayout());
     private final JSpinner teamCountSpinner = new JSpinner(new SpinnerNumberModel(4,2,64,1));
     private final JButton teamCountNextBtn = new JButton("Next");
+    private CountDownLatch countChosenLatch;
+
     //2/3
-    
+    private final JPanel stepNamesPanel = new JPanel(new GridBagLayout());
+    private JTable namesTable;
+    private final JButton namesBackBtn = new JButton("Back");
+    private final JButton namesAcceptBtn = new JButton("Generate Schedule");
+    private CountDownLatch namesAcceptedLatch;
+
     //3/3
     
     public GraphicalView(){
@@ -69,6 +78,8 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         JLabel title = new JLabel("Step 1/3 - Choose the number of teams: ");
         title.setFont(title.getFont().deriveFont(Font.BOLD,16f));
+        title.getAccessibleContext()
+                .setAccessibleDescription("Header for entering number of teams.");
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
         stepCountPanel.add(title, gbc);
         
@@ -90,8 +101,8 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         gbc.gridx = 1;
         stepCountPanel.add(teamCountSpinner, gbc);
         
-        teamCountNextBtn.setMnemonic(KeyEvent.VK_N);
-        teamCountNextBtn.setToolTipText("Go to the team names step (Alt + N)");
+        teamCountNextBtn.setMnemonic(KeyEvent.VK_X);
+        teamCountNextBtn.setToolTipText("Go to the team names step (Alt + X)");
         teamCountNextBtn.getAccessibleContext()
                 .setAccessibleDescription("Button tot proceed to the next step.");
         teamCountNextBtn.addActionListener(this);
@@ -108,6 +119,17 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
     }
             
+    
+    public void buildStepNamesPanel(){
+        
+        JLabel title = new JLabel("Step 2/3 - Enter the number of teams: ");
+        title.setFont(title.getFont().deriveFont(Font.BOLD,16f));
+        title.getAccessibleContext()
+                .setAccessibleDescription("Header for entering team names.");
+        
+        
+       
+    }
     
     @Override
     public void helloMessage(String message) {
@@ -126,7 +148,16 @@ public class GraphicalView extends JFrame implements View, ActionListener{
 
     @Override
     public int askTeamsCount() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        cards.show(root,"step-count");
+        this.toFront();
+        
+        teamCountSpinner.requestFocusInWindow();
+        countChosenLatch = new CountDownLatch(1);
+        try{
+            countChosenLatch.await();
+        } catch(InterruptedException e){}
+        
+        return ((Number) teamCountSpinner.getValue()).intValue();
     }
 
     @Override
@@ -141,7 +172,13 @@ public class GraphicalView extends JFrame implements View, ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        
+        Object src = e.getSource();
+        
+        if(src == teamCountNextBtn){
+            int newCount = ((Number) teamCountSpinner.getValue()).intValue();
+            System.out.println(newCount);
+        }
     }
     
     
