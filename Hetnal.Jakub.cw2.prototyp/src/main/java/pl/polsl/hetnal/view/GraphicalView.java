@@ -5,7 +5,10 @@
 package pl.polsl.hetnal.view;
 
 import java.awt.CardLayout;
+import java.awt.Component;
+import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.FocusTraversalPolicy;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
@@ -41,10 +44,13 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setMinimumSize(new Dimension(760,560));
         this.setLocationByPlatform(true);
+        this.getAccessibleContext()
+                .setAccessibleDescription("Main widnow of the Round-Robin Schedule Generator.");
         
         buildStepCountPanel();
         
         root.add(stepCountPanel,"step-count");
+        
         this.setContentPane(root);
         this.setVisible(true);
         
@@ -80,6 +86,7 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         teamCountNextBtn.getAccessibleContext()
                 .setAccessibleDescription("Button tot proceed to the next step.");
         teamCountNextBtn.addActionListener(this);
+        
         
         stepCountPanel.add(teamCountNextBtn, gbc);
         
@@ -119,6 +126,36 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     @Override
     public void actionPerformed(ActionEvent e) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
+    
+    private static class FocusTraversalOnOrder extends FocusTraversalPolicy{
+
+        @Override
+        public Component getComponentAfter(Container aContainer, Component aComponent) {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+
+        @Override
+        public Component getComponentBefore(Container aContainer, Component aComponent) {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+
+        @Override
+        public Component getFirstComponent(Container aContainer) {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+
+        @Override
+        public Component getLastComponent(Container aContainer) {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+
+        @Override
+        public Component getDefaultComponent(Container aContainer) {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+        
     }
     
 }
