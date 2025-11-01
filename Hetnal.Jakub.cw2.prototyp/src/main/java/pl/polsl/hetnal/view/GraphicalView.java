@@ -4,10 +4,12 @@
  */
 package pl.polsl.hetnal.view;
 
+import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.FocusTraversalPolicy;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -16,16 +18,20 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -43,13 +49,15 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     private CountDownLatch countChosenLatch;
 
     //2/3
-    private final JPanel stepNamesPanel = new JPanel(new GridBagLayout());
+    private final JPanel stepNamesPanel = new JPanel(new BorderLayout());
     private JTable namesTable;
+    private DefaultTableModel namesModel;
     private final JButton namesBackBtn = new JButton("Back");
     private final JButton namesAcceptBtn = new JButton("Generate Schedule");
     private CountDownLatch namesAcceptedLatch;
 
     //3/3
+    
     
     public GraphicalView(){
         super("Round-Robin Schedule Generator");
@@ -60,9 +68,11 @@ public class GraphicalView extends JFrame implements View, ActionListener{
                 .setAccessibleDescription("Main widnow of the Round-Robin Schedule Generator.");
         
         buildStepCountPanel();
+        buildStepNamesPanel();
         
         root.setBorder(new EmptyBorder(12,12,12,12));
         root.add(stepCountPanel,"step-count");
+        root.add(stepNamesPanel, "step-names");
         
         this.setContentPane(root);
         this.setVisible(true);
@@ -128,6 +138,30 @@ public class GraphicalView extends JFrame implements View, ActionListener{
                 .setAccessibleDescription("Header for entering team names.");
         
         
+        namesModel = new DefaultTableModel(               
+                new Object[]{"Team name"}, 0) {
+            @Override public boolean isCellEditable(int row, int column) { return true; } 
+        };
+        namesTable = new JTable(namesModel);
+        namesTable.setAutoResizeMode(JTable.AUTO_RESIZE_LAST_COLUMN);
+        namesTable.setRowHeight(24);
+        namesTable.setFillsViewportHeight(true);
+        namesTable.setToolTipText("Editable table: type the team names. Use Tab to move between cells.");
+        namesTable.getAccessibleContext()
+                .setAccessibleDescription("Editable table for entering team names. One column, multiple rows.");
+        
+        JScrollPane scroll = new JScrollPane(namesTable);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        scroll.setBorder(BorderFactory.createTitledBorder("Teams"));
+        
+        JPanel top = new JPanel(new BorderLayout());
+        top.add(title, BorderLayout.NORTH);
+        top.add(scroll, BorderLayout.CENTER);
+        
+        //DODAJ BUTTONS
+        
+        stepNamesPanel.add(top,BorderLayout.CENTER);
+        
        
     }
     
@@ -177,10 +211,32 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         if(src == teamCountNextBtn){
             int newCount = ((Number) teamCountSpinner.getValue()).intValue();
-            System.out.println(newCount);
+            if(namesAcceptedLatch != null && namesAcceptedLatch.getCount() > 0){
+                prepareNamesRowsForCount(newCount);
+            }
+            if(countChosenLatch != null && countChosenLatch.getCount() > 0){
+                countChosenLatch.countDown();
+            }
+            cards.show(root, "step-names");
+            namesTable.requestFocusInWindow();
         }
     }
     
+    private void prepareNamesRowsForCount(int n){
+        List<String> prev = new ArrayList<>();
+        int old = namesModel.getRowCount();
+        for(int i = 0; i < old; i++){
+            Object v = namesModel.getValueAt(i, 0);
+            prev.add(v == null ? "" : v.toString());
+        }
+        namesModel.setRowCount(0);
+        for(int i = 0; i < n; i++){
+            String val = (i<prev.size() && !prev.get(i).isBlank())
+                    ? prev.get(i) : "Team " + (i + 1);
+            namesModel.addRow(new Object[]{val});
+        }
+        
+    }
     
     private static class FocusTraversalOnOrder extends FocusTraversalPolicy{
 
