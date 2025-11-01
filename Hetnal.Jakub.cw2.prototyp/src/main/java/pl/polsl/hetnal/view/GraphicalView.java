@@ -6,8 +6,12 @@ package pl.polsl.hetnal.view;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -49,11 +53,23 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     
     private void buildStepCountPanel(){
         
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(6,6,6,6);  
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        
         JLabel title = new JLabel("Step 1/3 - Choose the number of teams: ");
-        stepCountPanel.add(title);
+        title.setFont(title.getFont().deriveFont(Font.BOLD,16f));
+        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
+        stepCountPanel.add(title, gbc);
         
         JLabel countLabel = new JLabel("Number of teams:");
-        stepCountPanel.add(countLabel);
+        countLabel.setDisplayedMnemonic(KeyEvent.VK_N);
+        countLabel.setLabelFor(teamCountSpinner);
+        countLabel.setToolTipText("Minimum 2, maximum 64");
+        
+        stepCountPanel.add(countLabel, gbc);
+        
+        stepCountPanel.add(teamCountSpinner, gbc);
     }
             
     
