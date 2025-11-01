@@ -4,11 +4,16 @@
  */
 package pl.polsl.hetnal.view;
 
+import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JSpinner;
 
 /**
  *
@@ -16,15 +21,39 @@ import javax.swing.JFrame;
  */
 public class GraphicalView extends JFrame implements View, ActionListener{
 
+    private final CardLayout cards = new CardLayout();
+    private final JPanel root = new JPanel(cards);
+    
+    //1/3
+    private final JPanel stepCountPanel = new JPanel();
+    private final JSpinner teamCountSpinner = new JSpinner();
+    private final JButton teamCountNextBtn = new JButton("Next");
+    //2/3
+    
+    //3/3
     
     public GraphicalView(){
         super("Round-Robin Schedule Generator");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setMinimumSize(new Dimension(760,560));
         this.setLocationByPlatform(true);
-     
+        
+        buildStepCountPanel();
+        
+        root.add(stepCountPanel,"step-count");
+        this.setContentPane(root);
         this.setVisible(true);
         
+    }
+    
+    
+    private void buildStepCountPanel(){
+        
+        JLabel title = new JLabel("Step 1/3 - Choose the number of teams: ");
+        stepCountPanel.add(title);
+        
+        JLabel countLabel = new JLabel("Number of teams:");
+        stepCountPanel.add(countLabel);
     }
             
     
