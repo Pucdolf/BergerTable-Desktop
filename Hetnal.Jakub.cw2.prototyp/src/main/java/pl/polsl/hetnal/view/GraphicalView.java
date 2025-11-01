@@ -11,6 +11,7 @@ import java.awt.Dimension;
 import java.awt.FocusTraversalPolicy;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -21,6 +22,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.border.EmptyBorder;
 
 /**
  *
@@ -32,8 +35,8 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     private final JPanel root = new JPanel(cards);
     
     //1/3
-    private final JPanel stepCountPanel = new JPanel();
-    private final JSpinner teamCountSpinner = new JSpinner();
+    private final JPanel stepCountPanel = new JPanel(new GridBagLayout());
+    private final JSpinner teamCountSpinner = new JSpinner(new SpinnerNumberModel(4,2,64,1));
     private final JButton teamCountNextBtn = new JButton("Next");
     //2/3
     
@@ -49,6 +52,7 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         buildStepCountPanel();
         
+        root.setBorder(new EmptyBorder(12,12,12,12));
         root.add(stepCountPanel,"step-count");
         
         this.setContentPane(root);
@@ -71,10 +75,15 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         JLabel countLabel = new JLabel("Number of teams:");
         countLabel.setDisplayedMnemonic(KeyEvent.VK_N);
         countLabel.setLabelFor(teamCountSpinner);
-        countLabel.setToolTipText("Minimum 2, maximum 64");
+        countLabel.setToolTipText("Minimum 2, maximum 64.");
         countLabel.getAccessibleContext()
+                .setAccessibleDescription("Label for the team count field.");
+        teamCountSpinner.setToolTipText("Select the number of teams (2-64).");
+        teamCountSpinner.getAccessibleContext()
                 .setAccessibleDescription("Spinner to select the number of teams. Use arrows or type a number.");
-        
+        ((JSpinner.DefaultEditor)teamCountSpinner.getEditor())
+                .getTextField().setColumns(6);
+       
         
         gbc.gridy = 1; gbc.gridwidth = 1;
         stepCountPanel.add(countLabel, gbc);
@@ -82,13 +91,15 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         stepCountPanel.add(teamCountSpinner, gbc);
         
         teamCountNextBtn.setMnemonic(KeyEvent.VK_N);
-        teamCountNextBtn.setToolTipText("Go to th team names step (Alt + N)");
+        teamCountNextBtn.setToolTipText("Go to the team names step (Alt + N)");
         teamCountNextBtn.getAccessibleContext()
                 .setAccessibleDescription("Button tot proceed to the next step.");
         teamCountNextBtn.addActionListener(this);
         
         
+        gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 2;
         stepCountPanel.add(teamCountNextBtn, gbc);
+        
         stepCountPanel.setFocusTraversalPolicy(
                 new FocusTraversalOnOrder(
                 new Component[] {teamCountSpinner, teamCountNextBtn}
