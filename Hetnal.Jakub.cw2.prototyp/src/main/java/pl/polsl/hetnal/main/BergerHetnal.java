@@ -35,8 +35,8 @@ public class BergerHetnal {
     */
     public static void main(String[] args) {
         ScheduleGenerator model = new BergerTableGenerator();
-        View view = new ConsoleView();
-        //View view = new GraphicalView();
+        //View view = new ConsoleView();
+        View view = new GraphicalView();
         AppController controller = new AppController(model, view);
         controller.run(args);
     }

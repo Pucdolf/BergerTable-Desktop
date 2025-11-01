@@ -4,6 +4,7 @@
  */
 package pl.polsl.hetnal.view;
 
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -15,6 +16,18 @@ import javax.swing.JFrame;
  */
 public class GraphicalView extends JFrame implements View, ActionListener{
 
+    
+    public GraphicalView(){
+        super("Round-Robin Schedule Generator");
+        this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        this.setMinimumSize(new Dimension(760,560));
+        this.setLocationByPlatform(true);
+     
+        this.setVisible(true);
+        
+    }
+            
+    
     @Override
     public void helloMessage(String message) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
