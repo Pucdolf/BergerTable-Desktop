@@ -66,10 +66,23 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         countLabel.setDisplayedMnemonic(KeyEvent.VK_N);
         countLabel.setLabelFor(teamCountSpinner);
         countLabel.setToolTipText("Minimum 2, maximum 64");
+        countLabel.getAccessibleContext()
+                .setAccessibleDescription("Spinner to select the number of teams. Use arrows or type a number.");
         
+        
+        gbc.gridy = 1; gbc.gridwidth = 1;
         stepCountPanel.add(countLabel, gbc);
-        
+        gbc.gridx = 1;
         stepCountPanel.add(teamCountSpinner, gbc);
+        
+        teamCountNextBtn.setMnemonic(KeyEvent.VK_N);
+        teamCountNextBtn.setToolTipText("Go to th team names step (Alt + N)");
+        teamCountNextBtn.getAccessibleContext()
+                .setAccessibleDescription("Button tot proceed to the next step.");
+        teamCountNextBtn.addActionListener(this);
+        
+        stepCountPanel.add(teamCountNextBtn, gbc);
+        
     }
             
     
