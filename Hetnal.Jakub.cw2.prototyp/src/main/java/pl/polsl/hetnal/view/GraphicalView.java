@@ -89,6 +89,11 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         
         stepCountPanel.add(teamCountNextBtn, gbc);
+        stepCountPanel.setFocusTraversalPolicy(
+                new FocusTraversalOnOrder(
+                new Component[] {teamCountSpinner, teamCountNextBtn}
+        ));
+        stepCountPanel.setFocusTraversalPolicyProvider(true);
         
     }
             
@@ -131,29 +136,37 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     
     private static class FocusTraversalOnOrder extends FocusTraversalPolicy{
 
+        private final Component[] order;
+        
+        FocusTraversalOnOrder(Component[] order){
+            this.order = order;
+        }
+        
         @Override
         public Component getComponentAfter(Container aContainer, Component aComponent) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            for(int i = 0; i < order.length; i++) if(order[i] == aComponent) return order[(i + 1 + order.length) % order.length];
+            return order[0];
         }
 
         @Override
         public Component getComponentBefore(Container aContainer, Component aComponent) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            for(int i = 0; i < order.length; i++) if(order[i] == aComponent) return order[(i - 1 + order.length) % order.length];
+            return order[0];
         }
 
         @Override
         public Component getFirstComponent(Container aContainer) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            return order[0];
         }
 
         @Override
         public Component getLastComponent(Container aContainer) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            return order[order.length - 1];
         }
 
         @Override
         public Component getDefaultComponent(Container aContainer) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            return order[0];
         }
         
     }
