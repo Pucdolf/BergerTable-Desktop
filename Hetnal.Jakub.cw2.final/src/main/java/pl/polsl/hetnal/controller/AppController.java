@@ -1,5 +1,4 @@
 package pl.polsl.hetnal.controller;
-import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.model.InvalidInputException;
 import pl.polsl.hetnal.view.View;
 
@@ -25,10 +24,10 @@ import pl.polsl.hetnal.model.ScheduleGenerator;
  * args[N] -> team #N name
  * 
  * If parameters are missing or invalid, the application switches to interctive mode
- * and requests input from the user through the console view.
+ * and requests input from the user through the console/GUI view.
  * 
  * @author Jakub Hetnal
- * @version 1.0
+ * @version 2.0
  */
 public class AppController {
 

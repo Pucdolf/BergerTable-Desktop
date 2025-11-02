@@ -3,6 +3,6 @@
  * Responsible only for user interaction and formatting output.
  * 
  * @author Jakub Hetnal
- * @version 1.0
+ * @version 2.0
  */
 package pl.polsl.hetnal.view;

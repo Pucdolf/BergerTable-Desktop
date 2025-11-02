@@ -13,7 +13,7 @@ import java.util.Scanner;
  * All input is handled using Scanner reading from System.in.
  * 
  * @author Jakub Hetnal
- * @version 1.0
+ * @version 2.0
  */
 public class ConsoleView implements View {
 
@@ -23,7 +23,6 @@ public class ConsoleView implements View {
     /**
      * Displays an initial greeting message to the user.
      *
-     * @param message text to display
      */
     @Override
     public void helloMessage(){

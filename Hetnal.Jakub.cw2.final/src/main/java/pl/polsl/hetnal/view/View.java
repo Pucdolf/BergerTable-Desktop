@@ -7,7 +7,7 @@ import java.util.List;
  * Implementations should keep I/O concers separate from business logic.
  * 
  * @author Jakub Hetnal
- * @version 1.0
+ * @version 2.0
  */
 public interface View {
      

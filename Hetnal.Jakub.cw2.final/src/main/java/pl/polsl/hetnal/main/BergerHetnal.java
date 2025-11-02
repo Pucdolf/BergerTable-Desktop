@@ -9,13 +9,12 @@ import pl.polsl.hetnal.view.GraphicalView;
  * Application entry point for the Berger table generator (console version).
  *
  * @author Jakub Hetnal
- * @version 1.0
+ * @version 2.0
  */
 public class BergerHetnal {
 
     /**
     * Starts the application.
-    * 
     * 
     * Command-line parametes order: 
     * args[0] -> N (integer >= 2) - number of teams
@@ -31,6 +30,7 @@ public class BergerHetnal {
     * 
     * If parameters are missing or invalid, the application falls back to interactive
     * input via the console and asks for N and the team names.
+    * 
     * @param args CLI arguments as described in the class-level Javadoc
     */
     public static void main(String[] args) {

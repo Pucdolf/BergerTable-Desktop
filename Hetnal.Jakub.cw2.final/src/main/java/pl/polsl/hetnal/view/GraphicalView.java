@@ -242,14 +242,16 @@ public class GraphicalView extends JFrame implements View, ActionListener {
         scheduleTable.setRowHeight(24);
         scheduleTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         scheduleTable.setToolTipText("Scroll horizontally or vertically to view all matches.");
-        scheduleTable.getAccessibleContext().setAccessibleDescription("Table displaying the round-robin schedule.");
+        scheduleTable.getAccessibleContext()
+                .setAccessibleDescription("Table displaying the round-robin schedule.");
 
         JScrollPane scroll = new JScrollPane(scheduleTable);
         scroll.setBorder(BorderFactory.createTitledBorder("Schedule (Rounds in columns)"));
 
         resultsCloseBtn.setMnemonic(KeyEvent.VK_C);
         resultsCloseBtn.setToolTipText("Close window (Alt + C).");
-        resultsCloseBtn.getAccessibleContext().setAccessibleDescription("Button to close the application window.");
+        resultsCloseBtn.getAccessibleContext()
+                .setAccessibleDescription("Button to close the application window.");
         resultsCloseBtn.addActionListener(this);
 
         JPanel south = new JPanel(new BorderLayout());
