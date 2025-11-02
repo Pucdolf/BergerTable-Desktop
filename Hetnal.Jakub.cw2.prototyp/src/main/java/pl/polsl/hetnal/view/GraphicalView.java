@@ -59,7 +59,10 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     private CountDownLatch namesAcceptedLatch;
 
     //3/3
-    
+    private final JPanel resultsPanel = new JPanel(new BorderLayout(12, 12));
+    private JTable scheduleTable;
+    private final JButton resultsCloseBtn = new JButton("Close");
+    private final JLabel statusLabel = new JLabel("");
     
     public GraphicalView(){
         super("Round-Robin Schedule Generator");
@@ -71,10 +74,12 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         buildStepCountPanel();
         buildStepNamesPanel();
+        buildResultsPanel();
         
         root.setBorder(new EmptyBorder(12,12,12,12));
         root.add(stepCountPanel,"step-count");
         root.add(stepNamesPanel, "step-names");
+        root.add(resultsPanel, "results");
         
         this.setContentPane(root);
         this.setVisible(true);
@@ -189,9 +194,46 @@ public class GraphicalView extends JFrame implements View, ActionListener{
        
     }
     
+   
+   private void buildResultsPanel() {
+        JLabel title = new JLabel("Step 3/3 – Generated schedule:");
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
+
+        scheduleTable = new JTable();
+        scheduleTable.setFillsViewportHeight(true);
+        scheduleTable.setRowHeight(24);
+        scheduleTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        scheduleTable.setToolTipText("Scroll horizontally or vertically to view all matches.");
+        scheduleTable.getAccessibleContext().setAccessibleDescription("Table displaying the round-robin schedule.");
+
+        JScrollPane scroll = new JScrollPane(scheduleTable);
+        scroll.setBorder(BorderFactory.createTitledBorder("Schedule (Rounds in columns)"));
+
+        resultsCloseBtn.setMnemonic(KeyEvent.VK_C);
+        resultsCloseBtn.setToolTipText("Close window (Alt+C).");
+        resultsCloseBtn.getAccessibleContext().setAccessibleDescription("Button to close the application window.");
+        resultsCloseBtn.addActionListener(this);
+
+        JPanel south = new JPanel(new BorderLayout());
+        statusLabel.setBorder(new EmptyBorder(4, 0, 0, 0));
+        statusLabel.setText("Ready.");
+        south.add(statusLabel, BorderLayout.WEST);
+        south.add(resultsCloseBtn, BorderLayout.EAST);
+
+        resultsPanel.add(title, BorderLayout.NORTH);
+        resultsPanel.add(scroll, BorderLayout.CENTER);
+        resultsPanel.add(south, BorderLayout.SOUTH);
+
+        resultsPanel.setFocusTraversalPolicy(new FocusTraversalOnOrder(
+                new Component[]{scheduleTable, resultsCloseBtn}
+        ));
+        resultsPanel.setFocusTraversalPolicyProvider(true);
+    }
+    
+    
     @Override
     public void helloMessage(String message) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        statusLabel.setText("Welcome!");
     }
 
     @Override
@@ -243,7 +285,7 @@ public class GraphicalView extends JFrame implements View, ActionListener{
 
     @Override
     public void printSchedule(List<List<String>> schedule) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        System.out.println("printSchedule");
     }
 
     @Override
@@ -279,6 +321,9 @@ public class GraphicalView extends JFrame implements View, ActionListener{
                 }
                 namesAcceptedLatch.countDown();
             }
+            cards.show(root, "results");
+        } else if(src == resultsCloseBtn){
+            this.dispose();
         }
     }
     
