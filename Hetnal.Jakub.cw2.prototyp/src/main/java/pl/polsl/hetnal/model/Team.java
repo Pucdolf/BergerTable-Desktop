@@ -4,7 +4,7 @@ package pl.polsl.hetnal.model;
 /**
  * Represents a single team participating in the round-robin tournament.
  * 
- * @author Jakub Henal
+ * @author Jakub Hetnal
  * @version 1.0
  */
 public class Team {

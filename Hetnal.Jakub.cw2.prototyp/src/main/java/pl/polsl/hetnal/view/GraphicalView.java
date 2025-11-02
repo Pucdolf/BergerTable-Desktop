@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package pl.polsl.hetnal.view;
 
 import java.awt.BorderLayout;
@@ -36,34 +32,64 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 /**
- *
- * @author User
+ * Swing GUI implementation of View
+ * 
+ * A single JFrame window using CardLayout:
+ * - Step 1: Choose  number of teams (JSpinner)
+ * - Step 2: Enter the team names (editable JTable inside JScrollPane)
+ * - Step 3: Display the generated schedule (non-editable JTable)
+ * 
+ * All controls include accessibility features:
+ * tooltips, mnemonics, accessible descriptions,
+ * logical Tab order, and visual error reporting (no console output).
+ * 
+ * @author Jakub Hetnal
+ * @version 1.0
  */
 public class GraphicalView extends JFrame implements View, ActionListener{
 
+    /** Manages switching between wizard-like steps. */
     private final CardLayout cards = new CardLayout();
     private final JPanel root = new JPanel(cards);
     
-    //1/3
+    // 1/3 - Step: Team count
+    /** Panel for step 1 (selecting team count). */
     private final JPanel stepCountPanel = new JPanel(new GridBagLayout());
+    /** Spinner to select number of teams. */
     private final JSpinner teamCountSpinner = new JSpinner(new SpinnerNumberModel(4,2,64,1));
+    /** Button to proceed from step 1 to step 2. */
     private final JButton teamCountNextBtn = new JButton("Next");
+    /** Latch used by the controller to wait until the user confirms team count */
     private CountDownLatch countChosenLatch;
 
-    //2/3
+    // 2/3 Step: Team names
+    /** Panel for step 2 (entering team names). */
     private final JPanel stepNamesPanel = new JPanel(new BorderLayout());
+    /** Table component to edit team names. */
     private JTable namesTable;
+    /** Data model backing the names table. */
     private DefaultTableModel namesModel;
+    /** Button to go back to step 1. */
     private final JButton namesBackBtn = new JButton("Back");
+    /** Button to accept names and request schedule generation. */
     private final JButton namesAcceptBtn = new JButton("Generate Schedule");
+    /** Latch used by the controller to wait until the user confirms team names. */
     private CountDownLatch namesAcceptedLatch;
 
     //3/3
+    /** Panel for step 2 (entering team names). */
     private final JPanel resultsPanel = new JPanel(new BorderLayout(12, 12));
+    /** Table component that displays the generated schedule. */
     private JTable scheduleTable;
+    /** Button to close the window. */
     private final JButton resultsCloseBtn = new JButton("Close");
+    /** Status label shown at the bottom of the window. */
     private final JLabel statusLabel = new JLabel("");
     
+    /**
+     * Creates and initializes the graphical view.
+     * Builds all three steps, configures the main window and shows it.
+     */
     public GraphicalView(){
         super("Round-Robin Schedule Generator");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -87,6 +113,10 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     }
     
     
+    /**
+     * Builds the UI for step 1: selecting the number of teams.
+     * Configures labels, mnemonics, tooltips, and focus traversal policy.
+     */
     private void buildStepCountPanel(){
         
         GridBagConstraints gbc = new GridBagConstraints();
@@ -137,6 +167,11 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     }
             
     
+    /**
+     * Builds the UI for step 2: entering team names.
+     * Creates the editable names table, wraps it in a scroll pane, and 
+     * adds navigation buttons with mnemonics and tooltips.
+     */
     public void buildStepNamesPanel(){
         
         JLabel title = new JLabel("Step 2/3 - Enter the team names: ");
@@ -165,7 +200,7 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         top.add(title, BorderLayout.NORTH);
         top.add(scroll, BorderLayout.CENTER);
         
-        //DODAJ BUTTONS
+        
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         namesBackBtn.setMnemonic(KeyEvent.VK_B);
         namesBackBtn.setToolTipText("Go back to team count step (Alt + B).");
@@ -194,7 +229,12 @@ public class GraphicalView extends JFrame implements View, ActionListener{
        
     }
     
-   
+    
+   /**
+    * Builds the UI for step 3: displaying the generated schedule.
+    * Configures a non-editable table wrapped in a scroll pane, a status bar,
+    * and a close button.
+    */
    private void buildResultsPanel() {
         JLabel title = new JLabel("Step 3/3 – Generated schedule:");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
@@ -230,22 +270,43 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         resultsPanel.setFocusTraversalPolicyProvider(true);
     }
     
-    
+    /**
+     * Shows a short initial status message in the UI.
+     * Part of the View contract.
+     */
     @Override
     public void helloMessage() {
         statusLabel.setText("Press OK");
     }
 
+    /**
+     * Shows an informational dialog message.
+     * 
+     * @param message text to display
+     */
     @Override
     public void showMessage(String message) {
         JOptionPane.showMessageDialog(this, message, "Information", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Shows an error dialog message.
+     * 
+     * @param error error description to display
+     */
     @Override
     public void showError(String error) {
         JOptionPane.showMessageDialog(this, error, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
+    /**
+     * Asks the user to provide the number of teams.
+     * 
+     * Switches to step 1, focuses the spinner and vlocks the controller thread
+     * using a CountDownLatch until the user confirms with the "Next" button.
+     * 
+     * @return the number of teams selected in the spinner
+     */
     @Override
     public int askTeamsCount() {
         cards.show(root,"step-count");
@@ -260,6 +321,15 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         return ((Number) teamCountSpinner.getValue()).intValue();
     }
 
+    /**
+     * Asks the user to provide tea names.
+     * 
+     * Prepares a table with exactly n rows (preserving existing edits when possible),
+     * shows step 2, focuses the first cell and blocks until the user generates the schedule.
+     * 
+     * @param n the expected number of teams (rows)
+     * @return a list of team names in the order they appear in the table
+     */
     @Override
     public List<String> askTeamNames(int n) {
         prepareNamesRowsForCount(n);
@@ -273,7 +343,9 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         namesAcceptedLatch = new CountDownLatch(1);
         try{
             namesAcceptedLatch.await();
-        }catch(InterruptedException e){}
+        }catch(InterruptedException e){
+            //Intentionally ignored
+        }
 
         List<String> result = new ArrayList<>();
         for(int i = 0; i < namesModel.getRowCount(); i++){
@@ -283,6 +355,13 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         return result;
     }
 
+    
+    /**
+     * Displays the generated round-robin schedule in the results table.
+     * Rounds are shown as colums; matches within a round are listed in rows.
+     * 
+     * @param schedule list of rounds; each round is a list of formatted match strings
+     */
     @Override
     public void printSchedule(List<List<String>> schedule) {
         int rounds = schedule.size();
@@ -311,6 +390,11 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         scheduleTable.requestFocusInWindow();
     }
 
+    /**
+     * Handles button clicks for all steps (Next, Back, Generate Schedule, Close).
+     * 
+     * @param e the action event describing the source of the ineration
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         
@@ -352,6 +436,13 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         }
     }
     
+    /**
+     * Ensures the names table has exactly n rows, preserving any existing names.
+     * If the new count is greater than the current number of rows, default names
+     * ("Team X") are added for the extra rows.
+     * 
+     * @param n desired number of rows (teams)
+     */
     private void prepareNamesRowsForCount(int n){
         List<String> prev = new ArrayList<>();
         int old = namesModel.getRowCount();
@@ -368,24 +459,68 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
     }
     
+    /**
+     * Focus traversal policy that cycles through a fixed, explicit order of components.
+     */
     private static class FocusTraversalOnOrder extends FocusTraversalPolicy{
+        
+        /** The ordered list of components used for Tab navigation. */
         private final Component[] order;
+        
+        /**
+         * Creates a traversal policy with an explicit focus order.
+         * 
+         * @param order components in the order they should receive focus
+         */
         FocusTraversalOnOrder(Component[] order){this.order = order;}
         
+        /**
+         * Returns the component that should receive focus after the given component.
+         * 
+         * @param aContainer the focus cycle root 
+         * @param aComponent the component that currently has focus
+         * @return the next component in the cycle
+         */
         @Override
         public Component getComponentAfter(Container aContainer, Component aComponent) {
             for(int i = 0; i < order.length; i++) if(order[i] == aComponent) return order[(i + 1 + order.length) % order.length];
             return order[0];
         }
+        
+        /**
+         * Returns the component that should receive focus before the given component.
+         * @param aContainer
+         * @param aComponent
+         * @return 
+         */
         @Override
         public Component getComponentBefore(Container aContainer, Component aComponent) {
             for(int i = 0; i < order.length; i++) if(order[i] == aComponent) return order[(i - 1 + order.length) % order.length];
             return order[0];
         }
+        
+        /**
+         * Returns the first component in the focus traversal cycle.
+         * 
+         * @param aContainer the focus cycle root
+         * @return the first component
+         */
         @Override
         public Component getFirstComponent(Container aContainer) {return order[0];}
+        
+        /**
+         * Returns the last component in the focus traversal cycle.
+         * @param aContainer the focus cycle root
+         * @return the last component
+         */
         @Override
         public Component getLastComponent(Container aContainer) {return order[order.length - 1];}
+        
+        /**
+         * Returns the default component to focus.
+         * @param aContainer the focus cycle root 
+         * @return the default component
+         */
         @Override
         public Component getDefaultComponent(Container aContainer) {return order[0];}
         
