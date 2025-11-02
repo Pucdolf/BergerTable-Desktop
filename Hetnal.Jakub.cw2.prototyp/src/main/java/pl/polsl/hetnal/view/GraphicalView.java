@@ -159,8 +159,24 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         top.add(scroll, BorderLayout.CENTER);
         
         //DODAJ BUTTONS
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        namesBackBtn.setMnemonic(KeyEvent.VK_B);
+        namesBackBtn.setToolTipText("Go back to team count step (Alt + B).");
+        namesBackBtn.getAccessibleContext()
+                .setAccessibleDescription("Button to return to previous step.");
+        namesBackBtn.addActionListener(this);
+        
+        namesAcceptBtn.setMnemonic(KeyEvent.VK_G);
+        namesAcceptBtn.setToolTipText("Generate the schedule (Alt + G).");
+        namesAcceptBtn.getAccessibleContext()
+                .setAccessibleDescription("Button to accept names and generate schedule.");
+        namesAcceptBtn.addActionListener(this);
+        
+        buttons.add(namesBackBtn);
+        buttons.add(namesAcceptBtn);
         
         stepNamesPanel.add(top,BorderLayout.CENTER);
+        stepNamesPanel.add(buttons, BorderLayout.SOUTH);
         
        
     }
