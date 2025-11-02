@@ -285,7 +285,30 @@ public class GraphicalView extends JFrame implements View, ActionListener{
 
     @Override
     public void printSchedule(List<List<String>> schedule) {
-        System.out.println("printSchedule");
+        int rounds = schedule.size();
+        int maxMatches = 0;
+        for (List<String> round : schedule) maxMatches = Math.max(maxMatches, round.size());
+
+        String[] columns = new String[rounds];
+        for (int r = 0; r < rounds; r++) columns[r] = "Round " + (r + 1);
+
+        Object[][] tableData = new Object[maxMatches][rounds];
+        for (int r = 0; r < rounds; r++) {
+            List<String> round = schedule.get(r);
+            for (int m = 0; m < maxMatches; m++) {
+                tableData[m][r] = (m < round.size()) ? round.get(m) : "";
+            }
+        }
+
+        scheduleTable.setModel(new DefaultTableModel(tableData, columns) {
+            @Override public boolean isCellEditable(int row, int column) { return false; }
+        });
+        for (int c = 0; c < rounds; c++) {
+            scheduleTable.getColumnModel().getColumn(c).setPreferredWidth(180);
+        }
+        statusLabel.setText("Schedule generated (" + rounds + " rounds).");
+        cards.show(root, "results");
+        scheduleTable.requestFocusInWindow();
     }
 
     @Override
