@@ -232,8 +232,8 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     
     
     @Override
-    public void helloMessage(String message) {
-        statusLabel.setText("Welcome!");
+    public void helloMessage() {
+        statusLabel.setText("Press OK");
     }
 
     @Override
@@ -318,8 +318,10 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         if(src == teamCountNextBtn){
             int newCount = ((Number) teamCountSpinner.getValue()).intValue();
-           
-            prepareNamesRowsForCount(newCount);
+            
+            if(namesAcceptedLatch != null && namesAcceptedLatch.getCount() > 0){
+                 prepareNamesRowsForCount(newCount);
+            }
            
             if(countChosenLatch != null && countChosenLatch.getCount() > 0){
                 countChosenLatch.countDown();
@@ -367,40 +369,25 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     }
     
     private static class FocusTraversalOnOrder extends FocusTraversalPolicy{
-
         private final Component[] order;
-        
-        FocusTraversalOnOrder(Component[] order){
-            this.order = order;
-        }
+        FocusTraversalOnOrder(Component[] order){this.order = order;}
         
         @Override
         public Component getComponentAfter(Container aContainer, Component aComponent) {
             for(int i = 0; i < order.length; i++) if(order[i] == aComponent) return order[(i + 1 + order.length) % order.length];
             return order[0];
         }
-
         @Override
         public Component getComponentBefore(Container aContainer, Component aComponent) {
             for(int i = 0; i < order.length; i++) if(order[i] == aComponent) return order[(i - 1 + order.length) % order.length];
             return order[0];
         }
-
         @Override
-        public Component getFirstComponent(Container aContainer) {
-            return order[0];
-        }
-
+        public Component getFirstComponent(Container aContainer) {return order[0];}
         @Override
-        public Component getLastComponent(Container aContainer) {
-            return order[order.length - 1];
-        }
-
+        public Component getLastComponent(Container aContainer) {return order[order.length - 1];}
         @Override
-        public Component getDefaultComponent(Container aContainer) {
-            return order[0];
-        }
+        public Component getDefaultComponent(Container aContainer) {return order[0];}
         
     }
-    
 }

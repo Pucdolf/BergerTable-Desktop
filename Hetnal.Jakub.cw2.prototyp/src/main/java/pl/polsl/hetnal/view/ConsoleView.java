@@ -26,8 +26,12 @@ public class ConsoleView implements View {
      * @param message text to display
      */
     @Override
-    public void helloMessage(String message){
-        System.out.println(message);
+    public void helloMessage(){
+        System.out.println("""
+                            ================ Welcome to Berger Table Generator ================ 
+                                               Please click ENTER to begin
+                            ===================================================================
+                            """);
         scanner.nextLine();
     }
     

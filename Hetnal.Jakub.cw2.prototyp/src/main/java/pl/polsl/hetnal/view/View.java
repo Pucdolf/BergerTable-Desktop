@@ -14,10 +14,9 @@ public interface View {
 
     /**
      * Prints an initial hello message.
-     * 
-     * @param message text to show
+     *
      */
-    public void helloMessage(String message);
+    public void helloMessage();
     
     
     /**
