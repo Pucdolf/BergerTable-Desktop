@@ -25,11 +25,13 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -65,7 +67,7 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         this.setMinimumSize(new Dimension(760,560));
         this.setLocationByPlatform(true);
         this.getAccessibleContext()
-                .setAccessibleDescription("Main widnow of the Round-Robin Schedule Generator.");
+                .setAccessibleDescription("Main window of the Round-Robin Schedule Generator.");
         
         buildStepCountPanel();
         buildStepNamesPanel();
@@ -132,7 +134,7 @@ public class GraphicalView extends JFrame implements View, ActionListener{
     
     public void buildStepNamesPanel(){
         
-        JLabel title = new JLabel("Step 2/3 - Enter the number of teams: ");
+        JLabel title = new JLabel("Step 2/3 - Enter the team names: ");
         title.setFont(title.getFont().deriveFont(Font.BOLD,16f));
         title.getAccessibleContext()
                 .setAccessibleDescription("Header for entering team names.");
@@ -178,6 +180,12 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         stepNamesPanel.add(top,BorderLayout.CENTER);
         stepNamesPanel.add(buttons, BorderLayout.SOUTH);
         
+        stepNamesPanel.setFocusTraversalPolicy(
+                new FocusTraversalOnOrder(
+                new Component[]{namesTable, namesBackBtn, namesAcceptBtn}
+        ));
+        
+        stepNamesPanel.setFocusTraversalPolicyProvider(true);
        
     }
     
@@ -188,12 +196,12 @@ public class GraphicalView extends JFrame implements View, ActionListener{
 
     @Override
     public void showMessage(String message) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        JOptionPane.showMessageDialog(this, message, "Information", JOptionPane.INFORMATION_MESSAGE);
     }
 
     @Override
     public void showError(String error) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        JOptionPane.showMessageDialog(this, error, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
     @Override
@@ -212,7 +220,25 @@ public class GraphicalView extends JFrame implements View, ActionListener{
 
     @Override
     public List<String> askTeamNames(int n) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        prepareNamesRowsForCount(n);
+        
+        cards.show(root, "step-names");
+        SwingUtilities.invokeLater(() -> {
+            namesTable.requestFocusInWindow();
+            if(namesTable.getRowCount()> 0) namesTable.editCellAt(0, 0);
+        });
+        
+        namesAcceptedLatch = new CountDownLatch(1);
+        try{
+            namesAcceptedLatch.await();
+        }catch(InterruptedException e){}
+
+        List<String> result = new ArrayList<>();
+        for(int i = 0; i < namesModel.getRowCount(); i++){
+            Object v = namesModel.getValueAt(i, 0);
+            result.add(v==null ? "" : v.toString().trim());
+        }
+        return result;
     }
 
     @Override
@@ -227,14 +253,32 @@ public class GraphicalView extends JFrame implements View, ActionListener{
         
         if(src == teamCountNextBtn){
             int newCount = ((Number) teamCountSpinner.getValue()).intValue();
-            if(namesAcceptedLatch != null && namesAcceptedLatch.getCount() > 0){
-                prepareNamesRowsForCount(newCount);
-            }
+           
+            prepareNamesRowsForCount(newCount);
+           
             if(countChosenLatch != null && countChosenLatch.getCount() > 0){
                 countChosenLatch.countDown();
             }
             cards.show(root, "step-names");
             namesTable.requestFocusInWindow();
+            
+        } else if (src == namesBackBtn){
+            cards.show(root, "step-count");
+            teamCountSpinner.requestFocusInWindow();
+        } else if (src == namesAcceptBtn){
+
+            if(namesAcceptedLatch != null && namesAcceptedLatch.getCount() > 0){
+                for(int i =0; i < namesModel.getRowCount(); i++){
+                    Object v = namesModel.getValueAt(i, 0);
+                    if (v == null || v.toString().trim().isEmpty()){
+                        showError("Team name in row " + (i + 1) + " cannot be empty.");
+                        namesTable.requestFocusInWindow();
+                        namesTable.changeSelection(i,0,false,false);
+                        return;
+                    }
+                }
+                namesAcceptedLatch.countDown();
+            }
         }
     }
     
