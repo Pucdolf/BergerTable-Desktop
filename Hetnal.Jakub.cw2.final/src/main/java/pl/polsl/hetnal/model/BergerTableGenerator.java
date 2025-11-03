@@ -1,95 +1,85 @@
 package pl.polsl.hetnal.model;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
-/**
- * Generates a single round-robin (Berger) schedule using the classic "circle method".
- * Implements the ScheduleGenerator interface.
- * If the number of teams is odd, a BYE placeholder is inserted and BYE-pairs are 
- * also displayed in output (the team having BYE skips that round).
- 
- * @author Jakub Hetnal
- * @version 1.0
- */
-public class BergerTableGenerator implements ScheduleGenerator{
 
-    /** Placeholder name used when the number of teams is odd. */
-    private static final String BYE = "(BYE)";
-    
-    /**
-     * This implementation uses the Berger "circle method" to produce
-     * a full round-robin schedule.
-     * 
-     * @param teamNames list of team names
-     * @return a list of rounds; each round is a list of match strings
-     * @throws InvalidInputException if validation fails (too few teams, empty or duplicated names)
-     */
+public class BergerTableGenerator implements ScheduleGenerator {
+
     @Override
     public List<List<String>> generate(List<String> teamNames) throws InvalidInputException {
+        var rounds = generateStructured(teamNames);                
+        
+        List<List<String>> legacy = new ArrayList<>(rounds.size());
+        for (Round r : rounds) {
+            List<String> row = new ArrayList<>(r.matches().size());
+            for (Match m : r.matches()) {
+                row.add(m.label());
+            }
+            legacy.add(row);
+        }
+        return legacy;
+    }
+
+    /**
+     * New structured output using records.
+     */
+    public List<Round> generateStructured(List<String> teamNames) throws InvalidInputException {
         validate(teamNames);
 
-    
-        List<Team> teams = new ArrayList<>();
+        // Build teams (0..n-1)
+        List<Team> teams = new ArrayList<>(teamNames.size());
         for (int i = 0; i < teamNames.size(); i++) {
-            teams.add(new Team(i, teamNames.get(i)));
+            teams.add(new Team(i, teamNames.get(i).trim()));
         }
 
-       
         boolean hadOdd = false;
         if (teams.size() % 2 != 0) {
-            teams.add(new Team(teams.size(), BYE));
+            teams.add(Team.BYE); 
             hadOdd = true;
         }
 
         int n = teams.size();
-        int rounds = n - 1; // Berger
-        int half = n / 2;
+        int roundsCount = n - 1;
 
-       
-        List<Team> rotating = new ArrayList<>(teams);
-        Team fixed = rotating.remove(0);
+        Team fixed = teams.get(0);
+        List<Team> rotating = new ArrayList<>(teams.subList(1, n));
 
-        List<List<String>> schedule = new ArrayList<>();
+        List<Round> rounds = new ArrayList<>(roundsCount);
 
-        for (int r = 0; r < rounds; r++) {
-            List<String> round = new ArrayList<>(half);
+        for (int roundNo = 1; roundNo <= roundsCount; roundNo++) {
+            List<Match> matches = new ArrayList<>(n / 2);
 
-          
-            List<Team> left = new ArrayList<>();
-            List<Team> right = new ArrayList<>();
+        
+            Team a, b;
+            if (roundNo % 2 == 1) {
+                a = fixed;
+                b = rotating.get(rotating.size() - 1);
+            } else {
+                a = rotating.get(rotating.size() - 1);
+                b = fixed;
+            }
+            matches.add(new Match(a, b));
 
-            left.add(fixed);
-            left.addAll(rotating.subList(0, half - 1));
-            right.addAll(rotating.subList(half - 1, rotating.size()));
-            Collections.reverse(right);
-
-            for (int i = 0; i < half; i++) {
-                Team a = left.get(i);
-                Team b = right.get(i);
-
-                round.add(a.getName() + " - " + b.getName());
-                
+        
+            for (int i = 0; i < (rotating.size() / 2); i++) {
+                Team t1 = rotating.get(i);
+                Team t2 = rotating.get(rotating.size() - 1 - i - 1); 
+                matches.add(new Match(t1, t2));
             }
 
-            schedule.add(round);
+            rounds.add(new Round(roundNo, matches));
 
-           
+            
             Team last = rotating.remove(rotating.size() - 1);
             rotating.add(0, last);
         }
 
-        return schedule;
+        return rounds;
     }
 
-    /**
-     * Validates the list of team names according to the business rules.
-     * 
-     * @param teamNames list of names to check
-     * @throws InvalidInputException if the list has less than two items, contains blanks, or duplicates
-     */
+    
     private void validate(List<String> teamNames) throws InvalidInputException {
         if (teamNames == null || teamNames.size() < 2) {
             throw new InvalidInputException("At least 2 teams are required.");
@@ -101,7 +91,9 @@ public class BergerTableGenerator implements ScheduleGenerator{
             }
             String key = name.trim().toLowerCase();
             if (!seen.add(key)) {
-                throw new InvalidInputException("Team names must be unique (case-insensitive). Duplicated: " + name);
+                throw new InvalidInputException(
+                    "Team names must be unique (case-insensitive). Duplicated: " + name
+                );
             }
         }
     }

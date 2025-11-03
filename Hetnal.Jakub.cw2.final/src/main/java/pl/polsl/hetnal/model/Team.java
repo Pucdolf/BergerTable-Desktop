@@ -1,56 +1,24 @@
 package pl.polsl.hetnal.model;
 
-
 /**
- * Represents a single team participating in the round-robin tournament.
- * 
- * @author Jakub Hetnal
- * @version 1.0
+ * Immutable team entity used in the schedule.
+ * Validation lives in the compact constructor.
  */
-public class Team {
-    
-    /** Unique numeric identifier of the team (>=0). */
-    private final int id;
-    
-    /** Display name of the team (non-empty). */
-    private String name;
+public record Team(int id, String name) {
 
-    /**
-     * Constructs a team.
-     * 
-     * @param id unique numeric id (>=0)
-     * @param name non-empty team name
-     */
-    public Team(int id, String name) {
-        this.id = id;
-        this.name = name;
+    public static final Team BYE = new Team(-1, "BYE");
+
+    public Team {
+        if (id < -1) {
+            throw new IllegalArgumentException("Team id must be >= -1");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Team name must be non-empty");
+        }
     }
 
-   /**
-    * Returns the unique id of the team.
-    * 
-    * @return team id
-    */
-    public int getId() {
-        return id;
-    }
-
-    /**
-    * Returns the name of the team.
-    * 
-    * @return team name
-    */
-    public String getName() {
-        return name;
-    }
-
-   
-    /**
-     * Updates the team name.
-     * 
-     * @param name new non-empty name
-     */
-    public void setName(String name) {
-        this.name = name;
+    /** Convenience flag for the special "bye" team. */
+    public boolean isBye() {
+        return id == -1;
     }
 }
