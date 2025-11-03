@@ -1,5 +1,5 @@
 package pl.polsl.hetnal.model;
-
+import lombok.experimental.StandardException;
 /**
  * Custom checked exception thrown when the model detects invalid input
  * (e.g., less than two teams, empty names, or duplicated names).
@@ -7,6 +7,7 @@ package pl.polsl.hetnal.model;
  * @author Jakub Hetnal
  * @version 1.0
  */
+@StandardException
 public class InvalidInputException extends Exception {
 
     /**

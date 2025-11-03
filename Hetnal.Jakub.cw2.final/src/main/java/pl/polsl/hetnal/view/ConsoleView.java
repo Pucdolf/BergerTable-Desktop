@@ -2,6 +2,7 @@ package pl.polsl.hetnal.view;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import lombok.*;
 
 /**
  * Console-based implementation of the View interface.
@@ -15,6 +16,8 @@ import java.util.Scanner;
  * @author Jakub Hetnal
  * @version 2.0
  */
+@Getter
+@Setter
 public class ConsoleView implements View {
 
     /** Scanner used to read input from the console. */

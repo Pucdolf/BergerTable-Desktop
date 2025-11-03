@@ -6,7 +6,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import pl.polsl.hetnal.model.ScheduleGenerator;
-
+import lombok.*;
+import lombok.extern.slf4j.Slf4j;
 /**
  * Controller layer that coordinates the flow between model and view.
  *

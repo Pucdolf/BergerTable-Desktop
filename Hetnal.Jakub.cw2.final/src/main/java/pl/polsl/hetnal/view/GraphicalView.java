@@ -30,6 +30,8 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+import lombok.*;
+
 
 /**
  * Swing GUI implementation of View.
@@ -46,6 +48,8 @@ import javax.swing.table.DefaultTableModel;
  * @author Jakub Hetnal
  * @version 1.0
  */
+@Getter
+@Setter
 public class GraphicalView extends JFrame implements View, ActionListener {
 
     /** Manages switching between wizard-like steps. */
