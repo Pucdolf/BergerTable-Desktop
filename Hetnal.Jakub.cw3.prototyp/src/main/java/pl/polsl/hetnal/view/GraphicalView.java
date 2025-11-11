@@ -369,12 +369,20 @@ public class GraphicalView extends JFrame implements View, ActionListener {
      */
     @Override
     public void printSchedule(List<List<String>> schedule) {
+        
         int rounds = schedule.size();
         int maxMatches = schedule.stream()
                 .mapToInt(List::size)
                 .max()
                 .orElse(0);
 
+        if (rounds == 0 || maxMatches == 0) {
+            scheduleTable.setModel(new DefaultTableModel());
+            statusLabel.setText("No schedule to display.");
+            return;
+        }
+
+        
         List<String> columns = new ArrayList<>();
         for (int r = 0; r < rounds; r++) {
             columns.add("Round " + (r + 1));
@@ -387,18 +395,21 @@ public class GraphicalView extends JFrame implements View, ActionListener {
             }
         };
 
-        columns.forEach(model::addColumn);
+        for (String col : columns) {
+            model.addColumn(col);
+        }
 
         for (int m = 0; m < maxMatches; m++) {
             List<Object> row = new ArrayList<>();
-            for (int r = 0; r < rounds; r++) {
-                List<String> round = schedule.get(r);
+            for (List<String> round : schedule) {
                 row.add(m < round.size() ? round.get(m) : "");
             }
             model.addRow(row.toArray());
         }
 
         scheduleTable.setModel(model);
+
+
         for (int c = 0; c < rounds; c++) {
             scheduleTable.getColumnModel().getColumn(c).setPreferredWidth(180);
         }
