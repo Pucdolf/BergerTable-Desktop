@@ -115,10 +115,11 @@ public class ConsoleView implements View {
      */
     @Override 
     public void printSchedule(List<List<String>> schedule) {
-    for (int r = 0; r < schedule.size(); r++) {
-        System.out.println("\n====== Round " + (r + 1) + " ======");
-        for (String m : schedule.get(r)) {
-            System.out.println("MATCH " + m);
+    int roundNo = 1;
+    for (List<String> round : schedule) {
+        System.out.println("\n====== Round " + roundNo++ + " ======");
+        for (String match : round) {
+            System.out.println("MATCH " + match);
         }
     }
 }
