@@ -28,10 +28,10 @@ public class BergerTableGenerator implements ScheduleGenerator {
     public List<Round> generateStructured(List<String> teamNames) throws InvalidInputException {
         validate(teamNames);
 
-        // Build teams (0..n-1)
         List<Team> teams = new ArrayList<>(teamNames.size());
-        for (int i = 0; i < teamNames.size(); i++) {
-            teams.add(new Team(i, teamNames.get(i).trim()));
+        int id = 0;
+        for (String name : teamNames) {
+            teams.add(new Team(id++, name.trim()));
         }
 
         boolean hadOdd = false;
