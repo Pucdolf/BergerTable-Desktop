@@ -165,7 +165,7 @@ public class GraphicalView extends JFrame implements View, ActionListener {
 
         stepCountPanel.setFocusTraversalPolicy(
                 new FocusTraversalOnOrder(
-                        new Component[]{teamCountSpinner, teamCountNextBtn}
+                        List.of(teamCountSpinner, teamCountNextBtn)
                 ));
         stepCountPanel.setFocusTraversalPolicyProvider(true);
     }
@@ -226,7 +226,7 @@ public class GraphicalView extends JFrame implements View, ActionListener {
 
         stepNamesPanel.setFocusTraversalPolicy(
                 new FocusTraversalOnOrder(
-                        new Component[]{namesTable, namesBackBtn, namesAcceptBtn}
+                        List.of(namesTable, namesBackBtn, namesAcceptBtn)
                 ));
 
         stepNamesPanel.setFocusTraversalPolicyProvider(true);
@@ -269,7 +269,7 @@ public class GraphicalView extends JFrame implements View, ActionListener {
         resultsPanel.add(south, BorderLayout.SOUTH);
 
         resultsPanel.setFocusTraversalPolicy(new FocusTraversalOnOrder(
-                new Component[]{scheduleTable, resultsCloseBtn}
+                List.of(scheduleTable, resultsCloseBtn)
         ));
         resultsPanel.setFocusTraversalPolicyProvider(true);
     }
@@ -370,33 +370,44 @@ public class GraphicalView extends JFrame implements View, ActionListener {
     @Override
     public void printSchedule(List<List<String>> schedule) {
         int rounds = schedule.size();
-        int maxMatches = 0;
-        for (List<String> round : schedule) maxMatches = Math.max(maxMatches, round.size());
+        int maxMatches = schedule.stream()
+                .mapToInt(List::size)
+                .max()
+                .orElse(0);
 
-        String[] columns = new String[rounds];
-        for (int r = 0; r < rounds; r++) columns[r] = "Round " + (r + 1);
-
-        Object[][] tableData = new Object[maxMatches][rounds];
+        List<String> columns = new ArrayList<>();
         for (int r = 0; r < rounds; r++) {
-            List<String> round = schedule.get(r);
-            for (int m = 0; m < maxMatches; m++) {
-                tableData[m][r] = (m < round.size()) ? round.get(m) : "";
-            }
+            columns.add("Round " + (r + 1));
         }
 
-        scheduleTable.setModel(new DefaultTableModel(tableData, columns) {
+        DefaultTableModel model = new DefaultTableModel() {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
-        });
+        };
+
+        columns.forEach(model::addColumn);
+
+        for (int m = 0; m < maxMatches; m++) {
+            List<Object> row = new ArrayList<>();
+            for (int r = 0; r < rounds; r++) {
+                List<String> round = schedule.get(r);
+                row.add(m < round.size() ? round.get(m) : "");
+            }
+            model.addRow(row.toArray());
+        }
+
+        scheduleTable.setModel(model);
         for (int c = 0; c < rounds; c++) {
             scheduleTable.getColumnModel().getColumn(c).setPreferredWidth(180);
         }
+
         statusLabel.setText("Schedule generated (" + rounds + " rounds).");
         cards.show(root, "results");
         scheduleTable.requestFocusInWindow();
     }
+
 
     /**
      * Handles button clicks for all steps (Next, Back, Generate Schedule, Close).
@@ -474,17 +485,23 @@ public class GraphicalView extends JFrame implements View, ActionListener {
     private static class FocusTraversalOnOrder extends FocusTraversalPolicy {
 
         /** The ordered list of components used for Tab navigation. */
-        private final Component[] order;
+        private final List<Component> order;
 
         /**
          * Creates a traversal policy with an explicit focus order.
          *
          * @param order components in the order they should receive focus
          */
-        FocusTraversalOnOrder(Component[] order) {
-            this.order = order;
+        FocusTraversalOnOrder(List<Component> order) {
+            this.order = List.copyOf(order);
         }
 
+        
+        private int indexOf(Component c){
+            int idx = order.indexOf(c);
+            return (idx >= 0) ? idx : 0;
+        }
+        
         /**
          * Returns the component that should receive focus after the given component.
          *
@@ -494,9 +511,8 @@ public class GraphicalView extends JFrame implements View, ActionListener {
          */
         @Override
         public Component getComponentAfter(Container aContainer, Component aComponent) {
-            for (int i = 0; i < order.length; i++)
-                if (order[i] == aComponent) return order[(i + 1 + order.length) % order.length];
-            return order[0];
+            int idx = indexOf(aComponent);
+            return order.get((idx + 1) % order.size());
         }
 
         /**
@@ -508,9 +524,8 @@ public class GraphicalView extends JFrame implements View, ActionListener {
          */
         @Override
         public Component getComponentBefore(Container aContainer, Component aComponent) {
-            for (int i = 0; i < order.length; i++)
-                if (order[i] == aComponent) return order[(i - 1 + order.length) % order.length];
-            return order[0];
+           int idx = indexOf(aComponent);
+           return order.get((idx - 1 + order.size()) % order.size());
         }
 
         /**
@@ -521,7 +536,7 @@ public class GraphicalView extends JFrame implements View, ActionListener {
          */
         @Override
         public Component getFirstComponent(Container aContainer) {
-            return order[0];
+           return order.get(0);
         }
 
         /**
@@ -532,7 +547,7 @@ public class GraphicalView extends JFrame implements View, ActionListener {
          */
         @Override
         public Component getLastComponent(Container aContainer) {
-            return order[order.length - 1];
+            return order.get(order.size() - 1);
         }
 
         /**
@@ -543,7 +558,7 @@ public class GraphicalView extends JFrame implements View, ActionListener {
          */
         @Override
         public Component getDefaultComponent(Container aContainer) {
-            return order[0];
+            return order.get(0);
         }
     }
 }

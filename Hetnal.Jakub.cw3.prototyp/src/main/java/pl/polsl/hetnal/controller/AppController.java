@@ -57,38 +57,42 @@ public class AppController {
      * @param args comand-line arguments passed from the main method
      */
     public void run(String[] args) {
-        List<String> teamNames = null;
-        
-        view.helloMessage();
-        
-     
-        if (args != null && args.length >= 3) {
-         
-            try {
-                int n = Integer.parseInt(args[0]);
-                if (n >= 2 && args.length == n + 1) {
-                    teamNames = new ArrayList<>(Arrays.asList(args).subList(1, n + 1));
-                } else {
-                    view.showError("Invalid CLI: expected " + (n + 1) + " args, got " + args.length + ". Switching to interactive mode.");
-                }
-            } catch (NumberFormatException ex) {
-                view.showError("First argument must be an integer (N). Switching to interactive mode.");
-            }
-        } else if (args != null && args.length > 0) {
-            view.showError("Invalid CLI: not enough arguments. Switching to interactive mode.");
-        }
+    
+    List<String> teamNames = null;
 
-        if (teamNames == null) {
-            int n = view.askTeamsCount();
-            teamNames = view.askTeamNames(n);
-        }
+    view.helloMessage();
 
+    List<String> argList = (args == null) ? List.of() : Arrays.asList(args);
+
+    if (argList.size() >= 3) {
         try {
-            var schedule = generator.generate(teamNames);
-            view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
-            view.printSchedule(schedule);
-        } catch (InvalidInputException ex) {
-            view.showError("Cannot generate schedule: " + ex.getMessage());
+            int n = Integer.parseInt(argList.get(0));
+            if (n >= 2 && argList.size() == n + 1) {
+                teamNames = new ArrayList<>(argList.subList(1, n + 1));
+            } else {
+                view.showError(
+                        "Invalid CLI: expected " + (n + 1)
+                                + " arguments, got " + argList.size()
+                                + ". Switching to interactive mode.");
+            }
+        } catch (NumberFormatException ex) {
+            view.showError("First argument must be an integer (N). Switching to interactive mode.");
         }
+    } else if (!argList.isEmpty()) {
+        view.showError("Invalid CLI: not enough arguments. Switching to interactive mode.");
     }
+
+    if (teamNames == null) {
+        int n = view.askTeamsCount();
+        teamNames = view.askTeamNames(n);
+    }
+
+    try {
+        var schedule = generator.generate(teamNames);
+        view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
+        view.printSchedule(schedule);
+    } catch (InvalidInputException ex) {
+        view.showError("Cannot generate schedule: " + ex.getMessage());
+    }
+  }
 }
