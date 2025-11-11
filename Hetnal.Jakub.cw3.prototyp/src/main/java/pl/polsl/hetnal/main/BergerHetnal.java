@@ -1,4 +1,5 @@
 package pl.polsl.hetnal.main;
+import javax.swing.SwingUtilities;
 import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.View;
 import pl.polsl.hetnal.view.ConsoleView;
@@ -34,10 +35,18 @@ public class BergerHetnal {
     * @param args CLI arguments as described in the class-level Javadoc
     */
     public static void main(String[] args) {
-        ScheduleGenerator model = new BergerTableGenerator();
-        //View view = new ConsoleView();
-        View view = new GraphicalView();
-        AppController controller = new AppController(model, view);
-        controller.run(args);
+        
+        SwingUtilities.invokeLater(() -> {
+            ScheduleGenerator model = new BergerTableGenerator();
+            //View view = new ConsoleView();
+            View view = new GraphicalView();
+
+            Thread controllerThread = new Thread(() -> {
+            AppController controller = new AppController(model, view);
+            controller.run(args);
+            }, "ControllerThread");
+
+            controllerThread.start();
+        });
     }
 }
