@@ -22,7 +22,7 @@ public class BergerTableGenerator implements ScheduleGenerator {
      * 
      * This method delegates to generateStructed(List) to create
      * a structed schedule Round / Match records and then
-     * maps it to a List<List<String>> where each inner list contains
+     * maps it to a {@code List<List<String>>} where each inner list contains
      * human-readable labels for matches (e.g "Team A - Team B".
      * 
      * @param teamNames list of team names; contain at least two unique, non-blank names

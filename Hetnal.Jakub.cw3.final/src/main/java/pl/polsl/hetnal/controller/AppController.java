@@ -5,7 +5,6 @@ import pl.polsl.hetnal.view.View;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import pl.polsl.hetnal.model.ScheduleGenerator;
 /**
@@ -73,7 +72,10 @@ public class AppController {
         try {
             int n = Integer.parseInt(argList.get(0));
             if (n >= 2 && argList.size() == n + 1) {
-                teamNames = new ArrayList<>(argList.subList(1, n + 1));
+                teamNames = argList.subList(1, n+1)
+                        .stream()
+                        .map(String::trim)
+                        .toList();
             } else {
                 view.showError(
                         "Invalid CLI: expected " + (n + 1)
@@ -94,6 +96,12 @@ public class AppController {
 
     try {
         var schedule = generator.generate(teamNames);
+        long totalMatches = schedule.stream()
+                .mapToLong(List::size)
+                .sum();
+        
+        view.showMessage("Generated " + schedule.size() + " rounds and "
+                    + totalMatches + " matches.");
         view.showMessage("\nBerger table for " + teamNames.size() + " teams:");
         view.printSchedule(schedule);
     } catch (InvalidInputException ex) {

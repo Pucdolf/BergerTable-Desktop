@@ -1,6 +1,5 @@
 package pl.polsl.hetnal.main;
 import javax.swing.SwingUtilities;
-import lombok.extern.java.Log;
 import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.View;
 import pl.polsl.hetnal.view.ConsoleView;
