@@ -11,15 +11,12 @@ public class BergerTableGenerator implements ScheduleGenerator {
     public List<List<String>> generate(List<String> teamNames) throws InvalidInputException {
         var rounds = generateStructured(teamNames);
 
-        List<List<String>> legacy = new ArrayList<>(rounds.size());
-        for (Round round : rounds) {
-            List<String> row = new ArrayList<>(round.matches().size());
-            for (Match match : round.matches()) {
-                row.add(match.label());
-            }
-            legacy.add(row);
-        }
-        return legacy;
+        return rounds.stream()
+                .map(round -> round.matches()
+                        .stream()
+                        .map(Match::label)  
+                        .toList())         
+                .toList();
     }
 
     /**
