@@ -2,7 +2,6 @@ package pl.polsl.hetnal.controller;
 
 import pl.polsl.hetnal.model.InvalidInputException;
 import pl.polsl.hetnal.view.View;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import lombok.NonNull;

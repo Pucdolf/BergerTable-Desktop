@@ -3,6 +3,7 @@ package pl.polsl.hetnal.model;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import lombok.NoArgsConstructor;
 
 
 /**
@@ -14,6 +15,7 @@ import java.util.List;
  * @author Jakub Hetnal
  * @version 3.0
  */
+@NoArgsConstructor
 public class BergerTableGenerator implements ScheduleGenerator {
 
     
