@@ -7,8 +7,9 @@ import java.util.List;
  * Defines a single method for generating a match schedule.
  * 
  * @author Jakub Hetnal
- * @version 1.0
+ * @version 2.0
  */
+@FunctionalInterface
 public interface ScheduleGenerator {
 
     /**

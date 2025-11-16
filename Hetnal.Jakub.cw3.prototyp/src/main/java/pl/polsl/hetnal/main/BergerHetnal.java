@@ -1,5 +1,6 @@
 package pl.polsl.hetnal.main;
 import javax.swing.SwingUtilities;
+import lombok.extern.java.Log;
 import pl.polsl.hetnal.model.BergerTableGenerator;
 import pl.polsl.hetnal.view.View;
 import pl.polsl.hetnal.view.ConsoleView;
@@ -10,7 +11,7 @@ import pl.polsl.hetnal.view.GraphicalView;
  * Application entry point for the Berger table generator (console version).
  *
  * @author Jakub Hetnal
- * @version 2.0
+ * @version 3.0
  */
 public class BergerHetnal {
 
@@ -35,7 +36,7 @@ public class BergerHetnal {
     * @param args CLI arguments as described in the class-level Javadoc
     */
     public static void main(String[] args) {
-        
+       
         SwingUtilities.invokeLater(() -> {
             ScheduleGenerator model = new BergerTableGenerator();
             //View view = new ConsoleView();

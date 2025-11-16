@@ -1,10 +1,12 @@
 package pl.polsl.hetnal.controller;
+
 import pl.polsl.hetnal.model.InvalidInputException;
 import pl.polsl.hetnal.view.View;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.NonNull;
 import pl.polsl.hetnal.model.ScheduleGenerator;
 /**
  * Controller layer that coordinates the flow between model and view.
@@ -26,16 +28,19 @@ import pl.polsl.hetnal.model.ScheduleGenerator;
  * and requests input from the user through the console/GUI view.
  * 
  * @author Jakub Hetnal
- * @version 2.0
+ * @version 3.0
  */
 public class AppController {
 
+    
     /** Model responsible for generating Berger round-robin schedule. */
+    @NonNull
     private final ScheduleGenerator generator;
     
     /** View layer used for user interaction and output rendering. */
+    @NonNull
     private final View view;
-
+    
     /**
      * Constructs a controller connecting the model and the view.
      * 
