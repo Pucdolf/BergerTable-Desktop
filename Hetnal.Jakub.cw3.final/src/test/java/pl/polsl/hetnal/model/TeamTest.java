@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.DisplayName;
 
 /**
  *
@@ -17,28 +18,11 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class TeamTest {
     
-    public TeamTest() {
+    @Test
+    @DisplayName("BYE is properly recognized by isBye() method")
+    public void byeTeamIsRecognized(){
+        assertTrue(Team.BYE.isBye());
+        Team alsoBYE = new Team(-1, "BYE");
+        assertTrue(alsoBYE.isBye());
     }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
-    }
-
-    // TODO add test methods here.
-    // The methods must be annotated with annotation @Test. For example:
-    //
-    // @Test
-    // public void hello() {}
 }
