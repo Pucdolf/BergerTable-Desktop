@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.DisplayName;
 
 /**
  *
@@ -17,28 +18,41 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class MatchTest {
     
-    public MatchTest() {
+    @Test
+    @DisplayName("label() returns proper description for REGULAR match")
+    public void labelForRegularMatch(){
+        Team home = new Team(1, "A");
+        Team away = new Team(2, "B");
+        
+        Match match = new Match(home, away, MatchType.REGULAR);
+        
+        assertEquals("A - B", match.label());
+        
     }
     
-    @BeforeAll
-    public static void setUpClass() {
+    
+    
+    @Test
+    @DisplayName("label() returns proper description when BYE is home match")
+    public void labelForByeIsHomeMatch(){
+        Team home = Team.BYE;
+        Team away = new Team(1, "REAL");
+        
+        Match match = new Match(home, away, MatchType.BYE);
+        
+        assertEquals("REAL - (BYE)", match.label());
     }
     
-    @AfterAll
-    public static void tearDownClass() {
-    }
     
-    @BeforeEach
-    public void setUp() {
+    @Test
+    @DisplayName("label() returns proper description when BYE is away match")
+    public void labelForByeIsAwayMatch(){
+        Team home = new Team(1, "REAL");
+        Team away = Team.BYE;
+        
+        Match match = new Match(home, away, MatchType.BYE);
+        
+        assertEquals("REAL - (BYE)", match.label());
+        
     }
-    
-    @AfterEach
-    public void tearDown() {
-    }
-
-    // TODO add test methods here.
-    // The methods must be annotated with annotation @Test. For example:
-    //
-    // @Test
-    // public void hello() {}
 }
