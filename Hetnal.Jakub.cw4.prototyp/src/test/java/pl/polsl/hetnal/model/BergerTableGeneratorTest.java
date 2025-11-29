@@ -3,10 +3,18 @@ package pl.polsl.hetnal.model;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+/**
+ * Unit tests for the BergerTableGenerator class.
+ * Covers correct schedule generation as well as validation-related exceptions.
+ * 
+ * @author Jakub Hetnal
+ */
 class BergerTableGeneratorTest {
 
     private final BergerTableGenerator generator = new BergerTableGenerator();
@@ -82,5 +90,56 @@ class BergerTableGeneratorTest {
                 () -> generator.generate(teams));
 
         assertTrue(ex.getMessage().toLowerCase().contains("unique"));
+    }
+    
+    /**
+     * Verifies that valid lists of team names (even or odd count) produce
+     * a non-empty schedule.
+     */
+    @ParameterizedTest(name = "[{index}] teams={0}")
+    @MethodSource("validTeamsProvider")
+    void generateScheduleForValidTeams(List<String> teamNames) throws InvalidInputException {
+        var schedule = generator.generate(teamNames);
+
+        assertNotNull(schedule);
+        assertFalse(schedule.isEmpty());
+
+        // Simple assertion: each round must not be null or empty
+        schedule.forEach(round -> {
+            assertNotNull(round);
+            assertFalse(round.isEmpty());
+        });
+    }
+
+    private static Stream<List<String>> validTeamsProvider() {
+        return Stream.of(
+                List.of("A", "B"),            // Minimum valid team count (boundary)
+                List.of("A", "B", "C"),       // Odd number → BYE should appear
+                List.of("A", "B", "C", "D")   // Even number > 2
+        );
+    }
+
+    /**
+     * Ensures that invalid inputs result in InvalidInputException:
+     * - null list
+     * - too few teams
+     * - duplicate names
+     * - blank names
+     */
+    @ParameterizedTest(name = "[{index}] invalid teams={0} → InvalidInputException")
+    @MethodSource("invalidTeamsProvider")
+    void generateScheduleForInvalidTeams(List<String> invalidTeamNames) {
+        assertThrows(InvalidInputException.class,
+                () -> generator.generate(invalidTeamNames));
+    }
+
+    private static Stream<List<String>> invalidTeamsProvider() {
+        return Stream.of(
+                null,
+                List.of("A"),
+                List.of("A", "A"),
+                List.of("A", "  "),
+                List.of("Real", "real")
+        );
     }
 }
