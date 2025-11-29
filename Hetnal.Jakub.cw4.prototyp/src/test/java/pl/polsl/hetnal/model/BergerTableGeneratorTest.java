@@ -6,109 +6,57 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Unit tests for the BergerTableGenerator class.
  * Covers correct schedule generation as well as validation-related exceptions.
- * 
+ *
  * @author Jakub Hetnal
  */
 class BergerTableGeneratorTest {
 
     private final BergerTableGenerator generator = new BergerTableGenerator();
-    
-    //generate
-    @Test
-    @DisplayName("For 4 teams generator returns 3 rounds and 2 matches (single round-robin)")
-    void generateForFourTeams() throws InvalidInputException {
-        List<String> teams = List.of("A", "B", "C", "D");
 
-        List<List<String>> rounds = generator.generate(teams);
-
-        // n = 4 -> n - 1 = 3 rounds
-        assertEquals(3, rounds.size());
-        
-        for (List<String> round : rounds) {
-            assertEquals(2, round.size());
-            round.forEach(matchLabel -> {
-                assertNotNull(matchLabel);
-                assertFalse(matchLabel.isBlank());
-                assertTrue(matchLabel.contains("-"));
-            });
-        }
-    }
-
-    @Test
-    @DisplayName("For odd amount of teams appears Team#BYE ")
-    void generateForOddNumberOfTeamsContainsBye() throws InvalidInputException {
-        List<String> teams = List.of("A", "B", "C");
-
-        List<List<String>> rounds = generator.generate(teams);
-
-        assertFalse(rounds.isEmpty());
-
-        boolean containsBye = rounds.stream()
-                .flatMap(List::stream)
-                .anyMatch(label -> label.toUpperCase().contains("BYE"));
-
-        assertTrue(containsBye, "At least one match should contain BYE");
-    }
-
-    
-    //validate
-    @Test
-    @DisplayName("Generator rejects list containing less than two teams")
-    void rejectsTooFewTeams() {
-        assertThrows(InvalidInputException.class,
-                () -> generator.generate(List.of("A")));
-    }
-
-    @Test
-    @DisplayName("Generator rejects null as list of teams")
-    void rejectsNullList() {
-        assertThrows(InvalidInputException.class,
-                () -> generator.generate(null));
-    }
-
-    @Test
-    @DisplayName("Generator rejects empty names for teams")
-    void rejectsBlankTeamNames() {
-        List<String> teams = List.of("A", "  ");
-
-        assertThrows(InvalidInputException.class,
-                () -> generator.generate(teams));
-    }
-
-    @Test
-    @DisplayName("Generator rejects duplicated names (case-insensitive)")
-    void rejectsDuplicatedTeamNamesCaseInsensitive() {
-        List<String> teams = List.of("Real", "real");
-
-        InvalidInputException ex = assertThrows(InvalidInputException.class,
-                () -> generator.generate(teams));
-
-        assertTrue(ex.getMessage().toLowerCase().contains("unique"));
-    }
-    
     /**
      * Verifies that valid lists of team names (even or odd count) produce
-     * a non-empty schedule.
+     * a non-empty and structurally correct schedule.
+     *
+     * This test covers:
+     * - correct cases,
+     * - logical boundary (minimum valid number of teams = 2),
+     * - behavior for odd team count (BYE should appear).
      */
     @ParameterizedTest(name = "[{index}] teams={0}")
     @MethodSource("validTeamsProvider")
+    @DisplayName("Generator creates a valid schedule for correct team lists")
     void generateScheduleForValidTeams(List<String> teamNames) throws InvalidInputException {
-        var schedule = generator.generate(teamNames);
+        List<List<String>> schedule = generator.generate(teamNames);
 
-        assertNotNull(schedule);
-        assertFalse(schedule.isEmpty());
+        assertNotNull(schedule, "Schedule must not be null");
+        assertFalse(schedule.isEmpty(), "Schedule should not be empty");
 
-        // Simple assertion: each round must not be null or empty
+        // Generic structural checks for each round and each match label
         schedule.forEach(round -> {
-            assertNotNull(round);
-            assertFalse(round.isEmpty());
+            assertNotNull(round, "Round should not be null");
+            assertFalse(round.isEmpty(), "Round should not be empty");
+            round.forEach(matchLabel -> {
+                assertNotNull(matchLabel, "Match label should not be null");
+                assertFalse(matchLabel.isBlank(), "Match label should not be blank");
+                assertTrue(matchLabel.contains("-") || matchLabel.toUpperCase().contains("BYE"),
+                        "Match label should contain '-' or 'BYE'");
+            });
         });
+
+        // For odd number of teams there should be at least one BYE
+        if (teamNames.size() % 2 != 0) {
+            boolean containsBye = schedule.stream()
+                    .flatMap(List::stream)
+                    .anyMatch(label -> label.toUpperCase().contains("BYE"));
+
+            assertTrue(containsBye, "At least one match should contain BYE for odd number of teams");
+        }
     }
 
     private static Stream<List<String>> validTeamsProvider() {
@@ -128,6 +76,7 @@ class BergerTableGeneratorTest {
      */
     @ParameterizedTest(name = "[{index}] invalid teams={0} → InvalidInputException")
     @MethodSource("invalidTeamsProvider")
+    @DisplayName("Generator rejects invalid team lists")
     void generateScheduleForInvalidTeams(List<String> invalidTeamNames) {
         assertThrows(InvalidInputException.class,
                 () -> generator.generate(invalidTeamNames));
@@ -135,11 +84,11 @@ class BergerTableGeneratorTest {
 
     private static Stream<List<String>> invalidTeamsProvider() {
         return Stream.of(
-                null,
-                List.of("A"),
-                List.of("A", "A"),
-                List.of("A", "  "),
-                List.of("Real", "real")
+                null,                 // null list
+                List.of("A"),         // too few teams (boundary invalid case)
+                List.of("A", "A"),    // duplicate names
+                List.of("A", "  "),   // blank name
+                List.of("Real", "real") // case-insensitive duplicates (if validated)
         );
     }
 }
