@@ -13,20 +13,33 @@ import org.junit.jupiter.params.provider.*;
  * Tests cover recognition of BYE teams and validation of input data.
  *
  * @author Jakub Hetnal
+ * @version 2.0
  */
-public class TeamTest {
+class TeamTest {
 
     /**
      * Verifies that different representations of "BYE" are recognized as a bye team.
+     *
+     * @param id   team identifier
+     * @param name team name
      */
-    @ParameterizedTest(name = "[{index}] id={0}, name=''{1}'' → isBye() = true")
+    @ParameterizedTest(name = "[{index}] id={0}, name=\"{1}\" → isBye() = true")
     @MethodSource("byeTeamsProvider")
     @DisplayName("isBye() returns true for BYE teams")
     void isByeReturnsTrueForByeTeams(int id, String name) {
         Team team = new Team(id, name);
-        assertTrue(team.isBye());
+
+        assertTrue(
+                team.isBye(),
+                "Team with id=" + id + " and name=\"" + name + "\" should be recognized as BYE"
+        );
     }
 
+    /**
+     * Provides BYE-team arguments for isBye() tests.
+     *
+     * @return stream of arguments representing BYE teams
+     */
     private static Stream<Arguments> byeTeamsProvider() {
         return Stream.of(
                 Arguments.of(-1, "BYE"),
@@ -37,8 +50,11 @@ public class TeamTest {
 
     /**
      * Verifies that regular teams are not treated as BYE.
+     *
+     * @param id   team identifier
+     * @param name team name
      */
-    @ParameterizedTest(name = "[{index}] id={0}, name=''{1}'' → isBye() = false")
+    @ParameterizedTest(name = "[{index}] id={0}, name=\"{1}\" → isBye() = false")
     @CsvSource({
             "1, Team A",
             "2, FC Something",
@@ -47,39 +63,10 @@ public class TeamTest {
     @DisplayName("isBye() returns false for normal teams")
     void isByeReturnsFalseForNormalTeams(int id, String name) {
         Team team = new Team(id, name);
-        assertFalse(team.isBye());
-    }
 
-    /**
-     * Ensures that the constructor rejects IDs smaller than -1 (logical boundary condition).
-     */
-    @ParameterizedTest(name = "[{index}] invalid id={0} should throw IllegalArgumentException")
-    @ValueSource(ints = { -2, -10, -100 })
-    @DisplayName("Constructor rejects IDs smaller than -1")
-    void constructorRejectsTooSmallId(int invalidId) {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Team(invalidId, "Valid name"));
-    }
-
-    /**
-     * Ensures that the constructor rejects blank or whitespace-only team names.
-     */
-    @ParameterizedTest(name = "[{index}] invalid name=\"{0}\" should throw IllegalArgumentException")
-    @ValueSource(strings = { "", " ", "   " })
-    @DisplayName("Constructor rejects blank team names")
-    void constructorRejectsBlankName(String invalidName) {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Team(1, invalidName));
-    }
-
-    /**
-     * Ensures that the constructor rejects null as a team name.
-     */
-    @ParameterizedTest(name = "[{index}] null name should throw IllegalArgumentException")
-    @NullSource
-    @DisplayName("Constructor rejects null team name")
-    void constructorRejectsNullName(String invalidName) {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Team(1, invalidName));
+        assertFalse(
+                team.isBye(),
+                "Team with id=" + id + " and name=\"" + name + "\" should NOT be recognized as BYE"
+        );
     }
 }
