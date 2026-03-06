@@ -1,37 +1,39 @@
-# Generator Tabeli Bergera - Wersja Desktop (Clean)
+# Berger Table Generator - Desktop Version (Clean)
 
-## Opis Projektu
-Aplikacja Java służąca do generowania harmonogramu rozgrywek sportowych systemem kołowym (tabela Bergera). Projekt został napisany z dbałością o czystość kodu (Clean Code) i realizuje architekturę **MVC (Model-View-Controller)**.
+## Project Description
+A Java application for generating sports match schedules using the round-robin system (Berger's table). The project was written with clean code principles (Clean Code) and implements the **MVC (Model-View-Controller)** architecture.
 
-## Funkcjonalności
-- **Interfejs Graficzny (GUI):** Wykorzystuje bibliotekę Swing do interaktywnego wprowadzania danych.
-- **Interfejs Konsolowy (CLI):** Możliwość uruchomienia z parametrami linii komend lub w trybie interaktywnym.
-- **Logika Bergera:** Stabilny algorytm generujący rundy dla parzystej i nieparzystej liczby drużyn.
-- **Lombok:** Wykorzystanie adnotacji w celu uproszczenia kodu (gettery, settery, boilerplate).
+It is worth noting that the web version of the application was created based on this developing desktop project.
 
-## Wymagania
-- **Java JDK 21** lub nowsza.
-- **Maven 3.x** do budowania projektu.
+## Features
+- **Graphical User Interface (GUI):** Uses the Swing library for interactive data entry.
+- **Console User Interface (CLI):** Can be run with command-line arguments or in interactive mode.
+- **Berger Logic:** A stable algorithm generating rounds for both even and odd numbers of teams.
+- **Lombok:** Uses annotations to simplify code (getters, setters, boilerplate).
 
-## Jak uruchomić
-1. Skompiluj projekt:
+## Requirements
+- **Java JDK 21** or newer.
+- **Maven 3.x** for building the project.
+
+## How to Run
+1. Compile the project:
    ```bash
    mvn clean install
    ```
-2. Uruchom aplikację (domyślnie GUI):
+2. Run the application (GUI by default):
    ```bash
    mvn exec:java
    ```
-3. Uruchom z parametrami CLI (liczba drużyn + nazwy):
+3. Run with CLI parameters (number of teams + names):
    ```bash
-   mvn exec:java -Dexec.args="4 DrużynaA DrużynaB DrużynaC DrużynaD"
+   mvn exec:java -Dexec.args="4 TeamA TeamB TeamC TeamD"
    ```
 
-## Struktura Pakietów
-- `pl.polsl.hetnal.model`: Logika biznesowa i wyjątki.
-- `pl.polsl.hetnal.view`: Implementacje widoku (GraphicalView, ConsoleView).
-- `pl.polsl.hetnal.controller`: Obsługa logiki sterowania.
-- `pl.polsl.hetnal.main`: Punkt wejścia aplikacji.
+## Package Structure
+- `pl.polsl.hetnal.model`: Business logic and exceptions.
+- `pl.polsl.hetnal.view`: View implementations (GraphicalView, ConsoleView).
+- `pl.polsl.hetnal.controller`: Control logic handling.
+- `pl.polsl.hetnal.main`: Application entry point.
 
 ---
-*Autor: Jakub Hetnal*
+*Author: Jakub Hetnal*
